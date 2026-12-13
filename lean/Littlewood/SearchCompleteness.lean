@@ -33,7 +33,6 @@ theorem escapeSearchAdvance_budget_lt {S D : Type*} [Fintype S] [DecidableEq S]
     | some s =>
       by_cases hs : s ∈ seen
       · simp [escapeSearchAdvance, escapeSearchBudget, he, hs]
-        omega
       · have hc : (insert s seen).card ≤ Fintype.card S := Finset.card_le_univ _
         rw [Finset.card_insert_of_notMem hs] at hc
         have hd : Fintype.card S - seen.card =
@@ -169,7 +168,7 @@ theorem escapeSearch_empty_no_success {S D : Type*}
     obtain ⟨a, ha, ea⟩ := live (step s d) (hc.2 s hs' d (hw d (by simp)))
     change runWord step (step s d) w ≠ none
     rw [← ea]
-    exact ih a ha (fun e he => hw e (List.mem_cons_of_mem _ he))
+    exact ih a (fun e he => hw e (List.mem_cons_of_mem _ he)) ha
 
 /-- A concrete fuel bound, sufficient to return a certificate whenever
 one exists. No state is expanded twice, so only q*p transitions are
