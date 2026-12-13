@@ -85,7 +85,6 @@ theorem eventual_fieldpair_power_saving_implies_littlewood {q : ℕ} (hq : 1 < q
     have hh : c ≤ (c.toNat : ℤ) := by omega
     have hmEq : (m : ℤ) = (n : ℤ) + (c.toNat : ℤ) + (cutoff : ℤ) := by
       dsimp [m]
-      simp only [Nat.cast_add]
     have hmul : ((q ^ m : ℕ) : ℤ) ≤ (q ^ m : ℕ) * L :=
       le_mul_of_one_le_right (by positivity) hL
     omega
