@@ -43,36 +43,46 @@
 'Littlewood.char_three_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.specialized_constraints_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.dickson_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit.lean:48:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_exceptional`
-Audit.lean:49:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_fixers`
-Audit.lean:50:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_singleFixers`
-Audit.lean:51:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_one`
-Audit.lean:52:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_subset_exceptional`
-Audit.lean:53:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.fixed_point_incidence_count`
-Audit.lean:54:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.fixers_card_add_one`
-Audit.lean:55:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.smul_eq_self_conj_iff`
-Audit.lean:56:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_card_conjugate`
-Audit.lean:57:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.fixers_card_smul`
-Audit.lean:58:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.single_fixers_card_smul`
-Audit.lean:59:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.weight_smul`
-Audit.lean:60:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_orbitFinset`
-Audit.lean:61:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_subset_exceptional`
-Audit.lean:62:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_card_mul_stabilizer_card`
-Audit.lean:63:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbit_sum_weight`
-Audit.lean:64:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_nonempty`
-Audit.lean:65:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_disjoint`
-Audit.lean:66:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.exceptional_has_fixer`
-Audit.lean:67:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.twice_orbit_weight_ge`
-Audit.lean:68:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbit_weight_gt_of_two_single_fixers`
-Audit.lean:69:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.two_exceptional_orbits`
-Audit.lean:70:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.heavy_stabilizer_card_lt`
-Audit.lean:71:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.exists_exceptional_orbit_representatives`
-Audit.lean:72:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.normalized_orbit_incidence_identity`
-Audit.lean:73:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_eq_pair_of_two_mem`
-Audit.lean:74:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.stabilizer_le_of_commutes`
-Audit.lean:75:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.kernel_card_add_one`
-Audit.lean:76:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.kernel_mul_stabilizer_card_le`
-Audit.lean:77:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.no_single_fixers_of_two_fixed_points`
+'Littlewood.FiniteFixedPoints.mem_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.mem_fixers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.mem_singleFixers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.points_one' depends on axioms: [propext, Quot.sound]
+'Littlewood.FiniteFixedPoints.points_subset_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.fixed_point_incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.fixers_card_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.smul_eq_self_conj_iff' depends on axioms: [propext, Quot.sound]
+'Littlewood.FiniteFixedPoints.points_card_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.fixers_card_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.single_fixers_card_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.weight_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.mem_orbitFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.orbitFinset_subset_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.orbitFinset_card_mul_stabilizer_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Littlewood.FiniteFixedPoints.orbit_sum_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.orbitFinset_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.orbitFinset_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.exceptional_has_fixer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.twice_orbit_weight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.orbit_weight_gt_of_two_single_fixers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Littlewood.FiniteFixedPoints.two_exceptional_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.heavy_stabilizer_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.exists_exceptional_orbit_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Littlewood.FiniteFixedPoints.normalized_orbit_incidence_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Littlewood.FiniteFixedPoints.points_eq_pair_of_two_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.stabilizer_le_of_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.kernel_card_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.kernel_mul_stabilizer_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.FiniteFixedPoints.no_single_fixers_of_two_fixed_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Littlewood.atInfinity_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.polynomialPart_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.fractionalPart_coeff_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
