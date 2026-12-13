@@ -39,7 +39,7 @@ theorem radicalBootstrapDenominator_degree (N G : F[X]) (hN : N ≠ 0)
           G.natDegree) * (p : ℤ) := by
         rw [hpz]
         ring
-      _ = _ := by rw [ih]
+      _ = _ := by rw [ih]; ring
 
 /-- The iterated score inequality holds for every nonzero common
 multiple, including the monic LCM and the product of the radicands. -/
@@ -57,7 +57,7 @@ theorem radicalBootstrapDenominator_score {p : ℕ} [ExpChar F p]
   have hGn : G ≠ 0 := hG₁.trans_ne (mul_ne_zero hD₁ hW₁)
   change 2 * radicalScore α β (radicalBootstrapDenominator N G p k m) + c ≤ _
   induction m with
-  | zero => simp [radicalBootstrapDenominator]
+  | zero => simp [radicalBootstrapDenominator, c]
   | succ m ih =>
     let M := radicalBootstrapDenominator N G p k m
     have hn : M ≠ 0 := radicalBootstrapDenominator_ne_zero N G hN hGn p k m
