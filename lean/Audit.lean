@@ -389,3 +389,12 @@ import Littlewood
 #print axioms Littlewood.highDicksonMatrix_det_zero_of_common
 #print axioms Littlewood.positive_witness_singular_matrix
 #print axioms Littlewood.transcendental_no_positive_witness
+
+#print axioms Littlewood.not_laurentLittlewood_of_lower_bound
+#print axioms Littlewood.transcendental_constant_field_bounds
+#print axioms Littlewood.explicit_transcendental_counterexample
+#print axioms Littlewood.squarefree_radical_not_rational
+#print axioms Littlewood.normalized_radical_genus_zero
+#print axioms Littlewood.algebraic_genus_zero_laurentLittlewood
+#print axioms Littlewood.two_ne_zero_of_odd_prime_char
+#print axioms Littlewood.genus_zero_constant_field_dichotomy

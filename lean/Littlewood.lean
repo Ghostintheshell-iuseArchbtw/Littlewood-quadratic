@@ -37,3 +37,4 @@ import Littlewood.DeterminantSpecialization
 import Littlewood.DicksonConstraints
 import Littlewood.DicksonMatrix
 import Littlewood.TranscendentalWitness
+import Littlewood.ConstantFieldDichotomy
