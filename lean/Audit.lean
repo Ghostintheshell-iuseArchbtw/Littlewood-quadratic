@@ -228,3 +228,5 @@ import Littlewood
 #print axioms Littlewood.reversal_step
 #print axioms Littlewood.first_section_trapped_point
 #print axioms Littlewood.initial_point_reversal
+#print axioms Littlewood.exists_invariant_digit_orbit
+#print axioms Littlewood.quartic_invariant_digit_orbit

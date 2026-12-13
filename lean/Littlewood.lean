@@ -2,6 +2,7 @@ import Littlewood.Differential
 import Littlewood.DigitReversal
 import Littlewood.Elimination
 import Littlewood.FirstKind
+import Littlewood.InvariantOrbit
 import Littlewood.LaurentAmplification
 import Littlewood.MatrixReciprocity
 import Littlewood.SearchBound

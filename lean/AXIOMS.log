@@ -240,3 +240,5 @@
 'Littlewood.reversal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.first_section_trapped_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.initial_point_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.exists_invariant_digit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.quartic_invariant_digit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
