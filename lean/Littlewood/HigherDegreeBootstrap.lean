@@ -75,11 +75,6 @@ theorem general_radical_fractional_degree_of_residual
     laurentDegree (fractionalPart (atInfinity N * γ)) =
       ((P ^ 2 - D * N ^ 2).natDegree : ℤ) - N.natDegree - laurentDegree γ := by
   have e := general_radical_residual_degree N P D hN hP h₂ γ hγn hγ hPd hPl hR
-  have hn : atInfinity P - atInfinity N * γ ≠ 0 := by
-    intro h
-    rw [h] at e
-    simp [laurentDegree] at e
-    omega
   have hneg' : laurentDegree (atInfinity N * γ - atInfinity P) =
       ((P ^ 2 - D * N ^ 2).natDegree : ℤ) - N.natDegree - laurentDegree γ := by
     rw [show atInfinity N * γ - atInfinity P = -(atInfinity P - atInfinity N * γ) by ring]
