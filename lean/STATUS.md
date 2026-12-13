@@ -6,11 +6,11 @@ The genus-zero dichotomy (`thm:genus`), the reciprocal theorem (`thm:main`), and
 
 - Lean 4.24.0, release commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`.
 - Mathlib v4.24.0, commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The Lake manifest pins transitive dependencies.
-- The local build used an already installed checkout at that commit. On a fresh checkout with network access, Lake can fetch the dependencies and their compiled cache.
+- On a fresh checkout with network access, `lake update` resolves the pinned dependencies and runs Mathlib’s cache hook.
 
 ```sh
 cd lean
-lake exe cache get
+lake update
 lake build
 lake env lean Audit.lean
 ```
