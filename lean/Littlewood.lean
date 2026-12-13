@@ -38,3 +38,4 @@ import Littlewood.DicksonConstraints
 import Littlewood.DicksonMatrix
 import Littlewood.TranscendentalWitness
 import Littlewood.ConstantFieldDichotomy
+import Littlewood.HigherDegreeBootstrap

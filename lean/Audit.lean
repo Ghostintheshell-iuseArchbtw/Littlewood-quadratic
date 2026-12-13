@@ -398,3 +398,9 @@ import Littlewood
 #print axioms Littlewood.algebraic_genus_zero_laurentLittlewood
 #print axioms Littlewood.two_ne_zero_of_odd_prime_char
 #print axioms Littlewood.genus_zero_constant_field_dichotomy
+
+#print axioms Littlewood.irrational_radical_fractionalPart_ne_zero
+#print axioms Littlewood.general_radical_residual_degree
+#print axioms Littlewood.general_radical_fractional_degree_of_residual
+#print axioms Littlewood.radical_bootstrap_error_step
+#print axioms Littlewood.radical_bootstrap_score_step
