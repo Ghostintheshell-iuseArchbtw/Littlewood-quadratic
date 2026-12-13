@@ -1,0 +1,10 @@
+F_3: 3 successful certificates, 3 direct series checks, max digits=2, max witness index=5
+F_5: 13 successful certificates, 12 direct series checks, max digits=3, max witness index=106
+F_7: 31 successful certificates, 31 direct series checks, max digits=3, max witness index=57
+F_9: 57 successful certificates, 57 direct series checks, max digits=4, max witness index=73
+F_11: 91 successful certificates, 87 direct series checks, max digits=2, max witness index=112
+F_13: 133 successful certificates, 111 direct series checks, max digits=2, max witness index=160
+F_25: 553 successful certificates, 482 direct series checks, max digits=4, max witness index=556
+F_27: 651 successful certificates, 561 direct series checks, max digits=6, max witness index=577
+F_49: 2257 successful certificates, 1481 direct series checks, max digits=4, max witness index=2206
+TOTAL: 3789 certificates, 2825 independent direct series checks; no failures.

@@ -1,0 +1,15 @@
+# Provenance and priority notes
+
+- October 22, 2026: `quadratic_laurent_littlewood.tex`, original one-certificate product Frobenius bootstrap, shared-square-part families, and small-field certificate theorem. User confirms this manuscript was unpublished.
+- October 22–23: `Littlewood_Quadratic_Laurent_Monograph_v3.tex`, refined first-kind amplification, LCM threshold, return map, codimension-one criterion, transcendental counterexamples, common-factor and rational-numerator families. The universal seed theorem is explicitly left open. This draft was also unpublished.
+- November 16: corpus recovery audit. It documents the distinction between the function-field programme and classical real Littlewood. Do not claim the latter follows.
+- December 12: one-column escape reductions, correction of arbitrary-slope conjecture, elementary projective proof, JNT draft, independent Opus report and genus-zero extension. The new manuscript integrates these with the original October results.
+- The counterexample proof in Section 9 is recast using the square matrix of low Dickson coordinates directly. This is a shorter proof of the nonvanishing determinant obstruction in V3, not a separate computation or a historical priority claim.
+- The independent audit's 23 per-field counts sum to 135,279. The narrative approximation of 190,000 is not used. No new independent 23-field rerun was carried out in this consolidation.
+
+## Literature caveats
+The recovered V3 historical section reports that the 1979 and 1981 de Mathan Bordeaux seminar notes and Taussat's 1983 seminar article were inspected from GDZ scans in an earlier research session. It attributes the normality/transference framework to de Mathan and identifies Taussat's common-root examples as a substantive predecessor. That is a useful lead; the original scans were not re-inspected during this consolidation, and the earlier AI-generated description is not a substitute for checking the sources. GDZ identifiers: PPN320141322_0008 and PPN320141322_0010; EuDML records 182040 and 182080; Taussat EuDML 182159. 
+
+The de Mathan 1991 bibliographic record is verified (DOI 10.1007/BF01294266); the characteristic-two theorem is described in Adamczewski–Bugeaud. The full 1991 paper, de Mathan–Taussat 1983 C.R. note and Ayadi 2020 paper still need direct full-text priority comparison. The original monograph's bibliography is retained for provenance; the consolidated manuscript cites relevant sources without asserting priority over them. Christol et al. (1980), DOI 10.24033/bsmf.1926, is credited for coefficient automaticity over finite fields; Adamczewski–Bell for the general-field zero-set theorem. Prior work on ordinary Littlewood must not be confused with mixed polynomial-adic variants.
+
+No public disclosure or publication date is asserted for the recovered October manuscripts. The new article's claim is a theorem with proof, subject to independent author review and formalization; no absolute novelty or first-discovery claim is made.

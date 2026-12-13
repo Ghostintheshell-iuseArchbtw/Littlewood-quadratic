@@ -1,0 +1,33 @@
+% Suggested addition after Section 7.4 (proof verified by hand; key step checked numerically, see corollary.py)
+\begin{corollary}[Genus-zero quadratic pairs]\label{cor:genus0}
+Let $D_1,D_2\in F[t]$ be separable quadratics whose leading coefficients are squares in $F$,
+and let $\theta\in F(t)(\sqrt{D_1})\setminus F(t)$ and $\phi\in F(t)(\sqrt{D_2})\setminus F(t)$,
+viewed in $F((t^{-1}))$. Then
+\[
+\inf_{0\ne N\in F[t]}|N|\,\|N\theta\|\,\|N\phi\|=0 .
+\]
+In particular this holds for the pair $(\sqrt{D_1},\sqrt{D_2})$ itself, and hence for every pair of
+quadratic Laurent series over $F$ whose quadratic extensions of $F(t)$ have genus zero.
+\end{corollary}
+
+\begin{proof}
+Absorbing square constants, write $\sqrt{D_1}=c\,\alpha$, $\sqrt{D_2}=c'\beta$ with $c,c'\in F^\times$,
+$\alpha=\sqrt{(t-a)^2+A}$, $\beta=\sqrt{(t-b)^2+B}$, $A,B\ne0$. Then
+$\theta=(a_1+b_1\alpha)/c_1$ and $\phi=(a_2+b_2\beta)/c_2$ with $a_i,b_i,c_i\in F[t]$ and $b_ic_i\ne0$.
+Let $M$ be the witness of Theorem~\ref{thm:main}, of degree $d$, with $L=\Lambda(M)\ge1$. In each of the
+constructions of Sections 7.2--7.4 one has $\kappa_\alpha(M)\ge1$ and $\kappa_\beta(M)\ge1$.
+Write $M/\alpha=P+E$ as in Section 7.1. The proof of Lemma~\ref{lem:amp} gives
+$M^Q/\alpha=D_\alpha^{(Q-1)/2}(P^Q+E^Q)$, hence for every $R\in F[t]$
+\[
+R\,M^Q\alpha \;=\; R\,D_\alpha^{(Q+1)/2}P^Q \;+\; R\,D_\alpha^{(Q+1)/2}E^Q ,
+\]
+where the first term is a polynomial and the second has degree $\deg R+1-Q\kappa_\alpha(M)$.
+Thus $\|R M^Q\alpha\|=q^{\deg R+1-Q\kappa_\alpha(M)}$ once $Q>\deg R+1$, and likewise for $\beta$.
+Put $N=c_1c_2M^Q$. Then $N\theta\equiv c_2b_1M^Q\alpha$ and $N\phi\equiv c_1b_2M^Q\beta$ modulo $F[t]$, so
+\[
+|N|\,\|N\theta\|\,\|N\phi\| \;=\; q^{\,K+2-QL},\qquad
+K=\deg c_1+\deg c_2+\deg(c_2b_1)+\deg(c_1b_2),
+\]
+for all sufficiently large $Q=q^m$. Since $L\ge1$, the infimum is $0$.
+\end{proof}
+% For (sqrt D1, sqrt D2) with D_i monic one may take N = M^Q directly: |N| ||N alpha|| ||N beta|| = q^{2-QL}.

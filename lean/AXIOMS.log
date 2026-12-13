@@ -1,3 +1,13 @@
+'Littlewood.chartToInfinity_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.chartToInfinity_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_affine_of_fixed_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.affine_form_of_fixed_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.affineSlope_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.chartConjugate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.chartConjugate_apply_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.chartConjugate_fixes_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pointChartHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.chartConjugate_affine_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.reciprocal_frobenius_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.radical_frobenius_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.shared_square_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,6 +43,36 @@
 'Littlewood.char_three_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.specialized_constraints_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.dickson_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.lean:48:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_exceptional`
+Audit.lean:49:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_fixers`
+Audit.lean:50:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_singleFixers`
+Audit.lean:51:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_one`
+Audit.lean:52:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_subset_exceptional`
+Audit.lean:53:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.fixed_point_incidence_count`
+Audit.lean:54:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.fixers_card_add_one`
+Audit.lean:55:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.smul_eq_self_conj_iff`
+Audit.lean:56:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_card_conjugate`
+Audit.lean:57:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.fixers_card_smul`
+Audit.lean:58:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.single_fixers_card_smul`
+Audit.lean:59:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.weight_smul`
+Audit.lean:60:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.mem_orbitFinset`
+Audit.lean:61:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_subset_exceptional`
+Audit.lean:62:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_card_mul_stabilizer_card`
+Audit.lean:63:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbit_sum_weight`
+Audit.lean:64:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_nonempty`
+Audit.lean:65:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbitFinset_disjoint`
+Audit.lean:66:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.exceptional_has_fixer`
+Audit.lean:67:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.twice_orbit_weight_ge`
+Audit.lean:68:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.orbit_weight_gt_of_two_single_fixers`
+Audit.lean:69:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.two_exceptional_orbits`
+Audit.lean:70:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.heavy_stabilizer_card_lt`
+Audit.lean:71:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.exists_exceptional_orbit_representatives`
+Audit.lean:72:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.normalized_orbit_incidence_identity`
+Audit.lean:73:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.points_eq_pair_of_two_mem`
+Audit.lean:74:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.stabilizer_le_of_commutes`
+Audit.lean:75:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.kernel_card_add_one`
+Audit.lean:76:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.kernel_mul_stabilizer_card_le`
+Audit.lean:77:14: error(lean.unknownIdentifier): Unknown constant `Littlewood.no_single_fixers_of_two_fixed_points`
 'Littlewood.atInfinity_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.polynomialPart_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.fractionalPart_coeff_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,6 +108,57 @@
 'Littlewood.no_mixed_rank_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.overlap_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.overlap_second_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectivePointMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.state_map_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.lineVector_map_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_map_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.finite_matrix_subgroup_common_second_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.base_field_common_second_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectivePermutation_eq_one_of_scalar_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.eval_fixedSlopePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.fixedSlopePolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.fixedSlopePolynomial_natDegree_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.mem_projectiveFixedFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveFixedFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.exists_projectiveMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pairOfVec_vecOfPair' depends on axioms: [propext]
+'Littlewood.vecOfPair_pairOfVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pairOfVec_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.vecOfPair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pairOfVec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.vecOfPair_injective' depends on axioms: [propext]
+'Littlewood.pairOfVec_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.state_mulVec_eq_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.lineVector_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.lineVector_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.state_lineVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.lineVector_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.unitMatrix_mulVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.state_projectiveMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectivePermutation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_congr_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_fixed_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_fixed_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pointChartHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.translation_offset_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.multiplier_eq_one_iff_unique_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.translation_sq_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.translation_pow_char_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.finite_group_card_prime_to_char_of_field_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Littlewood.multiplier_image_cyclic_prime_to_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pointTranslationKernel_card_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.multiplier_kernel_mul_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.multiplier_unit_kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.singleFixer_iff_multiplier_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.mem_pointTranslationKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.singleFixers_zero_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pointMultiplier_injective_of_no_single_fixers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projective_stabilizer_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projective_common_second_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.resultant_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.eval_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.quartic_change' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -106,6 +197,24 @@
 'Littlewood.trapped_excludes_zero_and_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.trapped_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.distinguished_initial_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.pointAut_mul_projectivePermutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.semilinear_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.linearPart_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.automorphismKernel_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.projectiveMap_of_automorphismKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.semilinear_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.postTwistedMatrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.postTwistedMatrix_inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.semilinear_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.mem_semilinearSetStabilizer_of_mapsTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.generated_semilinear_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.linearPart_orbit_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.semilinear_normalizes_linear_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.semilinear_normalizes_linear_point_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.common_fixed_points_in_invariant_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.semilinear_fixes_second_point_of_linear_stabilizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Littlewood.exists_normalized_series_square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.exists_unique_inverse_square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.inverse_square_root_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=3em
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\K}{\mathbb K}
+\newcommand{\degf}{\operatorname{deg}}
+\newcommand{\fracpart}[1]{\langle #1\rangle}
+\newcommand{\lcmult}[2]{\mathcal L_{#1,#2}}
+\title{Frobenius Certificates for Multiplicative Approximation\\of Quadratic Laurent Series\\\large Uniform Families in Odd Characteristic and Exhaustive Small-Field Cases}
+\author{Joey Daniel Burke}
+\date{Version 1.0, 22 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\K$ be a field of odd characteristic $p$, and let $F,H_1,\ldots,H_m\in\K[t]$ satisfy $\degf F=h\ge1$, $H_i\ne0$, and $0\le r_i:=\degf H_i<h$. We exhibit explicit polynomial denominators $N_k=F^{p^k}$ for the quadratic Laurent series $\alpha_i=\sqrt{F^2+H_i}$ (the roots with leading term $F$). When $\sum_i r_i<(m-1)h$, we prove an exact, quantitative multiplicative approximation formula, and hence the function-field Littlewood property for these tuples. For $m=2$ this produces a class of distinct quadratic extensions of arbitrarily high polynomial degree over \emph{every} field of odd characteristic. Independently, we give exact polynomial-residual certificates for every pair of distinct monic nonsquare quadratic radicands over $\mathbb F_3$, $\mathbb F_5$, and $\mathbb F_7$: 1,066 pairs represented by 44 affine orbits. Frobenius amplification gives an explicit power saving in all certified cases. The finite verifications are accompanied by complete machine-readable witnesses and a standard-library-only verifier. The results concern Laurent series in positive characteristic, \emph{not} the classical Littlewood conjecture over the real numbers. Historical priority, especially relative to de Mathan and Taussat (1982--83, 1983), has not been resolved; this note makes no claim of first discovery of the general techniques or statements.
+\end{abstract}
+\noindent\textbf{Keywords:} function-field Littlewood conjecture; Laurent series; simultaneous Diophantine approximation; Frobenius; quadratic functions; exact certificates.\\
+\noindent\textbf{MSC 2020:} 11J13, 11J61, 11Y50.
+
+\section{Setting and scope}
+Let $\K$ be any field and put $\mathcal K=\K((t^{-1}))$. For $X=\sum_{j\le d} x_jt^j\in\mathcal K$ with $x_d\ne0$, set $\degf X=d$, and $\degf0=-\infty$. Fix a real base $B>1$ and write $|X|=B^{\degf X}$, $|0|=0$. Let $[X]$ denote the polynomial part of $X$, and define
+\[
+\fracpart{X}=X-[X],\qquad \|X\|=|\fracpart{X}|.
+\]
+For $\alpha,\beta\in\mathcal K$, the (ordinary, multiplicative) function-field Littlewood property is
+\begin{equation}\label{eq:LC}
+\liminf_{\substack{N\in\K[t]\\\degf N\to\infty}} |N|\,\|N\alpha\|\,\|N\beta\|=0.
+\end{equation}
+This is a two-Laurent-coordinate question. It is distinct both from the real Littlewood conjecture and from the $P(t)$-adic Littlewood conjecture, the latter having a single Laurent coordinate and an additional polynomial-adic absolute value \cite{LaiSprang2026}.
+
+For polynomials $D_1,D_2\in\K[t]$ of positive even degrees $d_i$, with square leading coefficients and chosen Laurent square roots $\alpha_i$, define
+\begin{equation}\label{eq:adjust}
+L(N)=\degf N+\sum_{i=1}^2\degf\fracpart{N\alpha_i},\qquad
+\widetilde L(N)=L(N)+d_1+d_2.
+\end{equation}
+Our finite certificates concern monic nonsquare $D_i$ of degree two. The central structural theorem below instead takes radicands of arbitrary even degree.
+
+\section{A uniform theorem in every odd characteristic}
+\begin{theorem}[shared square part, any number of coordinates]\label{thm:shared}
+Let $\K$ be an arbitrary field of odd characteristic $p$, and let $m\ge2$. Suppose $F\in\K[t]$ has degree $h\ge1$, and $H_1,\ldots,H_m\in\K[t]\setminus\{0\}$ have degrees $r_i<h$. Let $\alpha_i\in\K((t^{-1}))$ be the unique square root of $D_i=F^2+H_i$ with leading term $F$. For $Q=p^k$, put
+\[
+N_Q=F^Q,\qquad P_{i,Q}=D_i^{(Q+1)/2}.
+\]
+For all sufficiently large $k$, $P_{i,Q}=[N_Q\alpha_i]$, and
+\begin{equation}\label{eq:errors}
+\degf\fracpart{N_Q\alpha_i}=Q(r_i-h)+h.
+\end{equation}
+Consequently, the multiplicative product is \emph{exactly}
+\begin{equation}\label{eq:multi}
+|N_Q|\prod_{i=1}^m\|N_Q\alpha_i\|
+=B^{\,Q(\sum_i r_i-(m-1)h)+mh}.
+\end{equation}
+In particular, if
+\begin{equation}\label{eq:strict}
+\sum_{i=1}^m r_i<(m-1)h,
+\end{equation}
+then the product tends to zero. Equivalently, it equals
+\[
+|N_Q|^{-\delta_Q},\qquad
+\delta_Q=(m-1)-\frac{\sum_i r_i}{h}-\frac mQ>0
+\]
+for all sufficiently large $k$.
+\end{theorem}
+\begin{proof}
+As $\degf H_i<h$, the binomial series $F(1+H_i/F^2)^{1/2}$ defines $\alpha_i$ in $\K((t^{-1}))$ with leading term $F$. The odd-characteristic Frobenius identity gives
+\[
+P_{i,Q}^{\,2}-D_iN_Q^{\,2}
+=D_i\bigl(D_i^Q-F^{2Q}\bigr)
+=D_iH_i^Q.
+\]
+Rationalizing yields the exact identity
+\begin{equation}\label{eq:rat}
+P_{i,Q}-N_Q\alpha_i
+=\frac{D_iH_i^Q}{P_{i,Q}+N_Q\alpha_i}.
+\end{equation}
+Both summands in the denominator on the right have leading term $F^{Q+1}$. Since $2\ne0$ in $\K$, the denominator has degree $(Q+1)h$. The numerator has degree $2h+Qr_i$. Thus its quotient has degree
+\[
+(2h+Qr_i)-(Q+1)h=h+Q(r_i-h),
+\]
+which is strictly negative for sufficiently large $Q$. Therefore $P_{i,Q}$ is the polynomial part of $N_Q\alpha_i$, proving \eqref{eq:errors}. Finally, $\degf N_Q=Qh$; summing the degrees gives \eqref{eq:multi}. Under \eqref{eq:strict}, the exponent tends to $-\infty$. The stated formula for $\delta_Q$ is immediate.
+\end{proof}
+
+\begin{remark}[genuine quadratic irrationality]\label{rem:nonsquare}
+Each $D_i=F^2+H_i$ is nonsquare in $\K(t)$. Indeed, if $G\in\K[t]$ were a square root then $(G-F)(G+F)=H_i$. Because $\degf G=h$ and $\mathrm{char}\K\ne2$, at least one factor has degree $h$, contradicting $\degf H_i<h$. A polynomial square in $\K(t)$ is a polynomial square in $\K[t]$. For example, distinct nonzero constants $c_1,c_2$ yield distinct quadratic extensions $\K(t)(\sqrt{t^2+c_i})$; both radicands are squarefree and their quotient is not a square in $\K(t)$.
+\end{remark}
+
+\begin{corollary}[a family in every odd characteristic]\label{cor:constants}
+For any odd prime $p$, any field $\K$ of characteristic $p$, any nonconstant $F\in\K[t]$, and any distinct nonzero $c_1,c_2\in\K$, the pair
+\[
+\bigl(\sqrt{F^2+c_1},\sqrt{F^2+c_2}\bigr)
+\]
+satisfies \eqref{eq:LC}. In fact for $Q=p^k$ sufficiently large,
+\begin{equation}\label{eq:constants}
+|F^Q|\,\|F^Q\sqrt{F^2+c_1}\|\,\|F^Q\sqrt{F^2+c_2}\|
+=B^{(2-Q)\degf F}=|F^Q|^{-1+2/Q}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:shared} with $m=2$ and $r_1=r_2=0$.
+\end{proof}
+
+\begin{corollary}[nonconstant perturbations and arbitrary degree]\label{cor:nonconst}
+If $F\in\K[t]$ has degree $h$ and $H_1,H_2\ne0$ have degrees $r_1,r_2$ with $r_1+r_2<h$, then
+\[
+\liminf_{\degf N\to\infty} |N|\|N\sqrt{F^2+H_1}\|\|N\sqrt{F^2+H_2}\|=0.
+\]
+The power-saving exponents along $N=F^{p^k}$ approach $1-(r_1+r_2)/h$ from below.
+\end{corollary}
+
+\begin{example}\label{ex:nonconst}
+Over any field of odd characteristic, take $F=t^5+t$, $H_1=t^2+1$, and $H_2=t+1$ (if a displayed $H_i$ vanishes identically in a selected characteristic, replace its constant coefficient by another nonzero element). Here $h=5$, $r_1=2$, $r_2=1$. Formula \eqref{eq:multi} gives
+\[
+|N_Q|\|N_Q\alpha_1\|\|N_Q\alpha_2\|=B^{10-2Q},\qquad N_Q=(t^5+t)^Q,
+\]
+for sufficiently large $Q=p^k$.
+\end{example}
+
+\begin{remark}[boundary of the criterion]
+When $r_1+r_2=h$, the exact exponent in \eqref{eq:multi} equals $2h$ for $m=2$, so this particular sequence does not establish Littlewood. Theorem~\ref{thm:shared} does not assert failure of Littlewood at or beyond this boundary. Likewise it is not a proof for arbitrary independent quadratic radicands.
+\end{remark}
+
+\section{A one-certificate Frobenius bootstrap}
+The next result does not require a shared polynomial square part; it gives a finite exact target for general even-degree quadratic radicands.
+\begin{lemma}[Frobenius amplification]\label{lem:amplify}
+Let $D_1,D_2\in\K[t]$ be nonsquare of even positive degrees $d_1,d_2$, with chosen Laurent square roots $\alpha_i$. Let $\K$ have odd characteristic $p$. If a nonzero $N\in\K[t]$ has $\widetilde L(N)<0$, define
+\begin{equation}\label{eq:iter}
+N_0=N,\qquad N_{k+1}=N_k^p (D_1D_2)^{(p-1)/2}.
+\end{equation}
+Then
+\[
+\widetilde L(N_{k+1})\le p\,\widetilde L(N_k),\qquad
+\degf N_k=\left(\degf N+\frac{d_1+d_2}{2}\right)p^k-\frac{d_1+d_2}{2}.
+\]
+In particular \eqref{eq:LC} holds. If $\widetilde L(N)\le-1$, the product admits a positive power-saving exponent depending explicitly on the seed.
+\end{lemma}
+\begin{proof}
+Write $N_k\alpha_i=P_{i,k}+E_{i,k}$, where $P_{i,k}\in\K[t]$ and $E_{i,k}$ has negative degree. Since $p$ is odd,
+\[
+N_{k+1}\alpha_1=(N_k\alpha_1)^pD_2^{(p-1)/2},\quad
+N_{k+1}\alpha_2=(N_k\alpha_2)^pD_1^{(p-1)/2}.
+\]
+The terms $P_{i,k}^pD_{3-i}^{(p-1)/2}$ are polynomials. Taking negative parts therefore gives
+\[
+\degf\fracpart{N_{k+1}\alpha_i}
+\le p\degf E_{i,k}+\frac{p-1}{2}d_{3-i}.
+\]
+Add these inequalities to $\degf N_{k+1}=p\degf N_k+(p-1)(d_1+d_2)/2$. The resulting inequality is $L(N_{k+1})\le pL(N_k)+(p-1)(d_1+d_2)$, equivalent to $\widetilde L(N_{k+1})\le p\widetilde L(N_k)$. The degree formula follows by solving the first-order recurrence. With $\widetilde L(N_0)<0$, the product degrees $L(N_k)\le p^k\widetilde L(N_0)-(d_1+d_2)$ tend to $-\infty$.
+\end{proof}
+
+\begin{lemma}[exact polynomial residual test]\label{lem:residual}
+Suppose $D\in\K[t]$ is monic of even degree $2g$, $\alpha=\sqrt D$ is monic at infinity, $N\in\K[t]$ is nonzero of degree $n$, and $P=[N\alpha]$. Let $R=P^2-DN^2$. Then $R\ne0$, and
+\begin{equation}\label{eq:residual}
+\degf\fracpart{N\alpha}=\degf R-(n+g).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The equality $N\alpha-P=-R/(P+N\alpha)$ is exact, while $\degf(P+N\alpha)=n+g$ because both terms have the same leading coefficient and $2\ne0$. Nonsquareness of $D$ gives $R\ne0$.
+\end{proof}
+
+\begin{proposition}[certificate criterion]\label{prop:criterion}
+For distinct monic nonsquare $D_1,D_2$ of degree two, let $P_i=[N\sqrt{D_i}]$ and $R_i=P_i^2-D_iN^2$. Then
+\begin{equation}\label{eq:shortcriterion}
+\widetilde L(N)=\degf R_1+\degf R_2-\degf N+2.
+\end{equation}
+If the right side is at most $-1$, Lemma~\ref{lem:amplify} proves Littlewood for the pair.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:residual} twice with $g=1$ and add four.
+\end{proof}
+
+\section{Exhaustive certificates in three prime fields}
+We enumerate the monic squarefree nonsquare degree-two radicands
+\[
+D_{b,c}=t^2+bt+c\quad\text{with}\quad b,c\in\Fp,\quad b^2-4c\ne0.
+\]
+There are $p(p-1)$ such polynomials. Note that ``nonsquare'' here does not mean ``irreducible'': split squarefree polynomials are included.
+
+\begin{theorem}[certified small-prime quadratic pairs]\label{thm:finite}
+For $p\in\{3,5,7\}$ and every two distinct monic nonsquare quadratic polynomials $D_1,D_2\in\mathbb F_p[t]$, the pair $(\sqrt{D_1},\sqrt{D_2})$ satisfies the function-field Littlewood property \eqref{eq:LC}. There exists an explicit polynomial seed $N\ne0$ with $\widetilde L(N)\le -1$ and respectively
+\[
+\degf N\le12\quad(p=3),\qquad
+\degf N\le22\quad(p=5),\qquad
+\degf N\le35\quad(p=7).
+\]
+Consequently, uniformly for each field, there are denominators $N_k$ with
+\begin{equation}\label{eq:uniformbound}
+|N_k|\|N_k\sqrt{D_1}\|\|N_k\sqrt{D_2}\|
+\le |N_k|^{-\delta_p},\qquad
+\delta_3=\frac1{14},\quad\delta_5=\frac1{24},\quad\delta_7=\frac1{37}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+All the polynomial certificates are supplied with the accompanying source archive as the JSON file \texttt{quadratic\_prime\_field\_certificates.json}. Each record consists of $D_1,D_2$, $N$, the exact polynomial parts $P_1,P_2$, the exact residuals $R_1,R_2$, and the value $\widetilde L(N)\le-1$. The direct verifier \texttt{audit\_saved\_certificates.py}, using only Python's standard library and \texttt{function\_field\_littlewood.py}, checks the saved data and every polynomial identity $R_i=P_i^2-D_iN^2$ in $\mathbb F_p[t]$, as well as the Laurent polynomial parts and the strict inequality.
+
+To reduce the number of records, the algorithm uses affine changes $t\mapsto ut+v$ ($u\in\Fp^\times$, $v\in\Fp$). A monic quadratic $D(t)$ is transformed into $u^{-2}D(ut+v)$. The corresponding Laurent root is $u^{-1}\sqrt{D(ut+v)}$, and replacing $N(t)$ by $N(ut+v)$ preserves every relevant degree. The direct verifier explicitly transports each representative seed and checks the residual identities for \emph{every} member of the orbit, not merely the orbit sizes. The resulting counts, also recomputed by the verifier, are
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$p$ & Quadratics & Unordered pairs & Affine orbits & Max. seed degree\\\midrule
+3&6&15&4&12\\
+5&20&190&14&22\\
+7&42&861&26&35\\\midrule
+Total&68&1,066&44&35\\\bottomrule
+\end{tabular}
+\end{center}
+Since the machine-checkable finite collection covers all orbits, each pair has an exact seed. Lemma~\ref{lem:amplify} then proves the limiting statement. For a degree-$n$ seed with $\widetilde L(N)\le-1$, the amplified polynomial has degree $(n+2)p^k-2$ and $L(N_k)\le-p^k-4$. Thus the bound $|N_k|^{-1/(n+2)}$ is valid. Weakening to $1/(M_p+2)$ for $M_p\in\{12,22,35\}$ establishes \eqref{eq:uniformbound}.
+\end{proof}
+
+\begin{example}[a particularly small simultaneous Pell certificate]\label{ex:pell}
+In $\mathbb F_3[t]$ take
+\[
+D_1=t^2+1,\qquad D_2=t^2+t+2,\qquad N=t^3-t.
+\]
+Set
+\[
+P_1=t^4+t^2+2,\qquad P_2=t^4+2t^3+t^2+1.
+\]
+Direct exact arithmetic yields
+\[
+P_1^2-D_1N^2=1,\qquad P_2^2-D_2N^2=1.
+\]
+Hence $\widetilde L(N)=0+0-3+2=-1$ by \eqref{eq:shortcriterion}. The denominators \eqref{eq:iter} give power-saving simultaneous approximation for this distinct pair of quadratic extensions.
+\end{example}
+
+\begin{remark}[independent reproducibility]
+The proof of Theorem~\ref{thm:shared} is an ordinary algebraic proof and \emph{does not} depend on computer computation. Theorem~\ref{thm:finite} is a computer-assisted finite theorem: its coverage is rigorously reduced to 44 fully specified polynomial identities, independently checkable by the included verifier. These statements should not be conflated.
+\end{remark}
+
+\section{Polynomial substitutions and coefficient fields}
+\begin{proposition}[substitution stability]\label{prop:substitute}
+Let $D_1,D_2$ be even-degree monic nonsquare polynomials with Laurent roots $\alpha_i$, and suppose $N$ is a Frobenius seed with $\widetilde L(N)<0$. For any nonconstant monic $G\in\K[t]$, the pair $\bigl(\alpha_1(G(t)),\alpha_2(G(t))\bigr)$ satisfies Littlewood. In particular, $(\sqrt{D_1(G)},\sqrt{D_2(G)})$ has an explicit seed $N(G)$ and
+\[
+\widetilde L_{D_1(G),D_2(G)}\bigl(N(G)\bigr)=(\degf G)\widetilde L_{D_1,D_2}(N)<0.
+\]
+\end{proposition}
+\begin{proof}
+If $X\in\K((t^{-1}))$ has a nonzero strictly negative part, replacing $t$ with $G(t)$ multiplies its leading (negative) degree by $\degf G$; its polynomial part remains polynomial. There is no cancellation of the leading substituted Laurent term with later terms, whose degrees are strictly smaller. The same degree scaling applies to the seed and the radicands. The amplified result then follows from Lemma~\ref{lem:amplify}.
+\end{proof}
+\begin{remark}
+Each base-field certificate over $\mathbb F_p$ remains a certificate over every extension field of characteristic $p$. This does not imply the exhaustive theorem for all new quadratic radicands with coefficients in the extension field; only base-defined or substituted pairs are covered.
+\end{remark}
+
+\section{Proof boundaries and historical priority}
+The results prove \eqref{eq:LC} for (i) the explicit shared-square-part families over \emph{every} odd-characteristic field, including large-degree and multi-coordinate examples, and (ii) \emph{every} pair of distinct monic nonsquare degree-two radicands over $\mathbb F_3,\mathbb F_5,\mathbb F_7$, together with their polynomial substitutions. They do not prove ordinary Littlewood for arbitrary quadratic pairs in all odd characteristics, all algebraic Laurent-series pairs, or any unresolved real pair such as $(\sqrt2,\sqrt3)$. They do not assert anything about the separate $P(t)$-adic conjecture.
+
+Simultaneous approximation of quadratic formal series has a substantial history. In particular, the bibliographic record contains Taussat's 1982--83 Bordeaux seminar article \cite{Taussat1983} and a de Mathan--Taussat note from 1983 \cite{deMathanTaussat1983}. De Mathan's 1991 paper \cite{deMathan1991} and the 2005 preprint of Adamczewski and Bugeaud \cite{AdamczewskiBugeaud2007} are also relevant; the latter explicitly reports a universal quadratic-pair result in characteristic two. The full theorems in the two 1982--83/1983 publications have \emph{not} been completely compared with the present statements. Accordingly, we do not claim historical novelty or priority over these works. This release documents explicit algebraic assertions and reproducible certificates as of its publication date. A public Zenodo release gives a date and persistent identifier for this version, not proof of mathematical originality.
+
+\section*{Reproducibility and data availability}
+The companion archive contains
+\begin{enumerate}[leftmargin=*]
+\item \texttt{quadratic\_prime\_field\_certificates.json}: complete exact seed data for all 44 affine orbit representatives over the three base fields;
+\item \texttt{function\_field\_littlewood.py}: exact modular polynomial arithmetic and Laurent polynomial-part construction;
+\item \texttt{audit\_saved\_certificates.py}: independent direct checks of all 44 archived seeds and all 1,066 transported pairs;
+\item \texttt{verify\_quadratic\_orbits.py}: regeneration of seeds and exhaustive covering checks;
+\item \texttt{verify\_symbolic\_family.py}: optional finite spot checks of the independent symbolic identity; and
+\item this \LaTeX{} source and the compiled PDF.
+\end{enumerate}
+Run \texttt{python audit\_saved\_certificates.py} to verify the archived certificates, \texttt{python verify\_quadratic\_orbits.py} to regenerate them, and \texttt{python verify\_symbolic\_family.py} for spot checks, all from the archive directory. No network or third-party Python packages are required. The records encode polynomials as coefficient arrays in increasing power order except for each radicand $D_i$, which is listed in decreasing power order as $[1,b,c]$. The software and data are included to facilitate independent checking; a separate computer algebra reimplementation is encouraged.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{AdamczewskiBugeaud2007} B. Adamczewski and Y. Bugeaud, \emph{On the Littlewood conjecture in fields of power series}, in \emph{Probability and Number Theory -- Kanazawa 2005}, Advanced Studies in Pure Mathematics \textbf{49} (2007), 1--20; arXiv:\href{https://arxiv.org/abs/math/0511680}{math/0511680}.
+\bibitem{Taussat1983} Y. Taussat, \emph{Approximations simultan\'ees de deux s\'eries formelles quadratiques}, S\'eminaire de Th\'eorie des Nombres de Bordeaux, vol. 12 (1982--1983), 1--12; \url{https://eudml.org/doc/182159}.
+\bibitem{deMathanTaussat1983} B. de Mathan and Y. Taussat, \emph{Approximations simultan\'ees de s\'eries formelles quadratiques}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{296} (1983), 757--760.
+\bibitem{deMathan1991} B. de Mathan, \emph{Simultaneous Diophantine approximation for algebraic functions in positive characteristic}, Monatsh. Math. \textbf{111} (1991), 187--193; \url{https://doi.org/10.1007/BF01294266}.
+\bibitem{Ayadi2020} K. Ayadi, \emph{A note on the Littlewood conjecture in positive characteristic}, Quaestiones Math. \textbf{43} (2020), 107--116; \url{https://doi.org/10.2989/16073606.2018.1539047}.
+\bibitem{LaiSprang2026} L. Lai and J. Sprang, \emph{On the $P(t)$-adic Littlewood conjecture in odd characteristics}, arXiv:\href{https://arxiv.org/abs/2606.00633}{2606.00633} (2026). This concerns a distinct function-field analogue.
+\end{thebibliography}
+\endgroup
+\end{document}

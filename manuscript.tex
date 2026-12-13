@@ -1,0 +1,632 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\fracpart}[1]{\left\{#1\right\}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\coef}[2]{[#1]#2}
+\newcommand{\D}{\Delta}
+\journal{Journal of Number Theory}
+\begin{document}
+\begin{frontmatter}
+\title{The Littlewood property for genus-zero quadratic Laurent series in odd characteristic}
+\author{Joesph Daniel Burke III}
+\affiliation{organization={Independent researcher},country={United States}}
+\begin{abstract}
+We prove that every pair of quadratic Laurent irrationals whose quadratic function fields have genus zero satisfies the ordinary multiplicative Littlewood property over any algebraic extension of a finite field of odd characteristic. The result is quantitative: each pair admits an explicit sequence of polynomial denominators with a positive power saving. For distinct centres and coprime quadratic radicands, the main step is the existence of a zero coefficient of a distinguished quartic algebraic series. Its Cartier sections give semilinear projective transformations with overlapping columns. Backward transport of the distinguished numerator, an elementary fixed-point count, and polynomial elimination force escape in every odd characteristic. No subgroup classification or computational census is used as a proof premise. Exact first-kind Frobenius amplification then extends the result to arbitrary elements of the two quadratic fields. We also give explicit quadratic counterexamples over every constant field of odd characteristic that is not algebraic over its prime field, yielding a constant-field dichotomy for the genus-zero class. Finally, a general one-certificate Frobenius bootstrap and explicit higher-degree radical families are developed, including shared square parts, common factors and common numerator multiples.
+\end{abstract}
+\begin{keyword}
+Littlewood conjecture \sep Laurent series \sep finite fields \sep genus zero \sep Cartier operators \sep Frobenius
+\MSC[2020] 11J61 \sep 11J82 \sep 11T99 \sep 12F05
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Let $F=\F_q$ with $q=p^e$ and $p$ an odd prime. In the field $F((t^{-1}))$, put $|f|=q^{\deg f}$ for $f\ne0$, where $\deg f$ is its highest exponent of $t$, and put $|0|=0$. Write $\lfloor f\rfloor$ for its polynomial part, $\fracpart{f}=f-\lfloor f\rfloor$, and $\|f\|=|\fracpart{f}|$. The two-series Littlewood property for $\theta,\phi\in F((t^{-1}))$ is
+\begin{equation}\label{eq:littlewood}
+\inf_{0\ne M\in F[t]} |M|\,\|M\theta\|\,\|M\phi\|=0.
+\end{equation}
+The ordinary function-field problem has a substantial history. Davenport and Lewis \cite{DavenportLewis} established counterexamples over infinite constant fields; de Mathan's seminar notes \cite{dM79,dM81} develop simultaneous approximation criteria and transference. Adamczewski and Bugeaud \cite{ABLittlewood} discuss constructive examples and attribute the characteristic-two quadratic case to de Mathan \cite{deMathan}. Closely related quadratic approximation work is due to de Mathan and Taussat \cite{MT,Taussat}; see also Ayadi \cite{Ayadi}. The present paper treats the genus-zero class in odd characteristic, including pairs generating distinct quadratic extensions of $F(t)$. The real and mixed $P(t)$-adic conjectures are different problems (for the latter see \cite{ANL}). We make no claim that the higher-degree constructions or the general amplification method are historically unprecedented.
+
+For an arbitrary constant field $K$ of odd characteristic we use $K((t^{-1}))$ with the same degree convention and $|f|=\rho^{\deg f}$ for any fixed real $\rho>1$; for a finite field we take $\rho=q$. A genus-zero quadratic Laurent irrational means an element of $K((t^{-1}))$ of degree two over $K(t)$ whose function field has genus zero. The constants of such a function field are $K$: an element of the Laurent field algebraic over $K$ belongs to $K$, as follows by comparing the valuation and then the constant term in its minimal polynomial. In particular the Laurent place gives a $K$-rational place above infinity.
+
+\begin{theorem}[Genus-zero constant-field dichotomy]\label{thm:genus}
+Let $K$ be a field of characteristic $p>2$. The following are equivalent:
+\begin{enumerate}
+\item $K$ is algebraic over $\F_p$.
+\item Every pair of genus-zero quadratic Laurent irrationals over $K(t)$ satisfies the ordinary Littlewood property.
+\item Every pair $\sqrt{t^2+A},\sqrt{(t-1)^2+B}$ with $A,B\in K^\times$ satisfies that property.
+\end{enumerate}
+In the positive case, each pair admits an explicit sequence $N_Q=C M^Q$ with $C,M\in K[t]$ nonzero, $\deg M>0$, and $Q$ ranging over powers of a finite subfield cardinality, for which
+\[
+ |N_Q|\,\|N_Q\theta\|\,\|N_Q\phi\|=\rho^{c-QL}
+\]
+for all sufficiently large $Q$, with an integer $c$ and a positive integer $L$. In the negative case, if $s\in K$ is transcendental over $\F_p$, the pair with $A=s$, $B=s^2$ has Littlewood product at least $\rho^{-4}$ for every nonzero polynomial denominator.
+\end{theorem}
+
+The positive direction is proved in Sections 2--8. The counterexample and converse are proved in Section 9. The proof is built around the following more precise reciprocal-radical result.
+
+The square root of a monic quadratic in this paper is always the Laurent series with leading term $t$. Such a root exists uniquely, by recursion on coefficients since $2$ is invertible.
+\begin{theorem}[Reciprocal quadratic radicals]\label{thm:main}
+For arbitrary $a,b\in F$ and $A,B\in F^\times$, set
+\[
+\theta=((t-a)^2+A)^{-1/2},\qquad
+\phi=((t-b)^2+B)^{-1/2}.
+\]
+There is a nonzero polynomial $M\in F[t]$ of positive degree $d$ and an integer $L\ge1$ such that, for every $Q=q^m$, $m\ge0$,
+\begin{equation}\label{eq:power}
+ |M^Q|\,\|M^Q\theta\|\,\|M^Q\phi\|=q^{-QL-2}.
+\end{equation}
+In particular, \eqref{eq:littlewood} holds and the product on this sequence equals $q^{-2}|M^Q|^{-L/d}$.
+\end{theorem}
+The key input is a coefficient-vanishing theorem for a quartic. Define
+\begin{equation}\label{eq:quartic}
+\D(x)=(1-2x-Ax^2)^2+4Bx^2,\qquad
+R=1+2(A+B)+(A-B)^2.
+\end{equation}
+All square roots of series in $x$ below have constant coefficient $1$.
+\begin{theorem}[Distinguished quartic escape]\label{thm:escape}
+If $A,B\in F^\times$ and $R\ne0$, then there is an integer $n$ such that
+\begin{equation}\label{eq:escape}
+2\le n<p^{q+1},\qquad [x^n]\frac{1+Ax^2}{\sqrt{\D(x)}}=0.
+\end{equation}
+The index can be found by a search using at most $q$ finite projective states and $p$ outgoing transitions per state. The field size $q$ in this bound may be replaced by $|\F_p(A,B)|$.
+\end{theorem}
+
+Over a finite field, Christol's theorem \cite{Christol} makes the coefficient sequence of an algebraic power series automatic; Adamczewski and Bell \cite{ABBell} give the corresponding zero-set theorem over general fields of positive characteristic. Automaticity by itself does not imply the existence of a zero. Here we use the special quartic and numerator to prove existence uniformly. The essential step is not a transitivity theorem for the entire digit group; it is reconstruction of a second fixed point from the overlapping columns and the admissible initial sections. The argument is elementary and uses no classification of subgroups of $\PGL_2$.
+
+Sections 2--5 prove coefficient vanishing, Section 6 gives an effective bound, and Section 7 reconstructs Laurent witnesses. Sections 8--9 establish the dichotomy of Theorem~\ref{thm:genus}. Section 10 treats the general Frobenius bootstrap and higher-degree families, independently of the finite-field escape theorem. Section 11 gives examples, reproducibility and limitations.
+
+\section{Cartier sections and the overlap argument}
+\subsection{The quartic and its sections}
+The resultant of $t^2+A$ and $(t-1)^2+B$ equals $R$: on a root of the first polynomial the second equals $1+B-A-2t$, and taking the product over the two roots gives $(1+B-A)^2+4A=R$.
+\begin{lemma}\label{lem:squarefree}
+The quartic $\D$ in \eqref{eq:quartic} is squarefree if and only if $R\ne0$.
+\end{lemma}
+\begin{proof}
+Work over an algebraic closure of $F$. For $x\ne0$, put $z=(1-Ax^2)/(2x)$. Then $\D(x)=4x^2((z-1)^2+B)$. A root of $\D$ is nonzero and has $z-1\ne0$, since otherwise $B=0$. It is repeated precisely when $z'=-(1+Ax^2)/(2x^2)=0$. At such a point $z=1/x$ and $z^2=-A$, so $z$ is a common root of the two radicands. Conversely a common root $z$ is nonzero and $x=1/z$ satisfies these conditions. The resultant criterion concludes the proof.
+\end{proof}
+Let $h=\D^{-1/2}$, $g=(1+Ax^2)h$, and
+\begin{equation}\label{eq:T}
+ T=\D^{(p-1)/2}=\sum_i T_i x^i,
+\end{equation}
+where $T_i=0$ outside $0\le i\le2p-2$. We have $h=Th^p$. Let $\sigma:F\to F$ denote the Frobenius automorphism $a\mapsto a^p$. For $0\le r<p$ define the additive Cartier section
+\[
+ C_r\left(\sum_{n\ge0}c_nx^n\right)=\sum_{n\ge0}\sigma^{-1}(c_{pn+r})x^n.
+\]
+The identity $C_r(fu^p)=C_r(f)u$ follows from multiplication of formal series. In particular $C_r(ch)=C_r(cT)h$. For $c=a+bx$ the numerator of the new section is again linear, with coefficient column
+\begin{equation}\label{eq:maps}
+ F_r\binom ab=\sigma^{-1}\left(M_r\binom ab\right),\qquad
+ M_r=[v_r\mid v_{r-1}],\qquad v_j=\binom{T_j}{T_{p+j}}.
+\end{equation}
+Here $\sigma^{-1}$ acts on each entry. The degree bound follows from $\deg T=2p-2$. For the quadratic numerator $1+Ax^2$, the same degree bound gives a linear numerator after every section $C_r$ with $1\le r<p$.
+
+A nonzero vector $(a,b)^\mathsf{T}$ determines a slope $b/a\in\PP^1(F)$, with $\infty$ corresponding to $a=0$. A zero vector or a slope at infinity certifies a zero constant coefficient. Call a finite slope $s$ \emph{trapped} if every coefficient of $(1+sx)h$ is nonzero. Each Cartier section of a zero-free series is zero-free. Thus a trapped slope maps to a finite trapped slope under every $F_r$, with a nonzero resulting vector. Since nonzero scalar multiplication preserves the property, this definition is projective. On any finite forward-invariant set of trapped slopes, every invertible semilinear map $F_r$ acts bijectively.
+
+\subsection{Two overlap lemmas}
+The next two statements use only $\D(0)=1$ and $\deg\D=4$; no reciprocity or squarefreeness is needed.
+\begin{lemma}[Escape from zero]\label{lem:zero}
+The slope $0$ is not trapped.
+\end{lemma}
+\begin{proof}
+Suppose $0$ is trapped, and let $S$ be the finite set of slopes reachable from $0$. In particular $0\in S$ and $\infty\notin S$. If $M_r$ is invertible for some $1\le r<p$, its second column is the first column of $M_{r-1}$. Hence $F_r(\infty)=F_{r-1}(0)\in S$. Since $F_r$ permutes $S$, its inverse maps $S$ to itself, giving $\infty\in S$, a contradiction.
+
+Thus each $M_r$ for $1\le r<p$ is singular. Trapping implies that each $T_r$ for $0\le r<p$ is nonzero, by inspecting the constant term of $C_r(h)$. Consequently every $v_r$ in that range is nonzero, and adjacent columns are proportional. But $v_{p-1}=(T_{p-1},0)^\mathsf{T}$, whereas the second coordinate of $v_{p-2}$ is $T_{2p-2}\ne0$. This contradicts proportionality.
+\end{proof}
+\begin{lemma}[Mixed ranks]\label{lem:mixed}
+If at least one $M_r$ is invertible and at least one $M_r$ is singular, there are no trapped slopes.
+\end{lemma}
+\begin{proof}
+Suppose a trapped slope exists and take its finite reachable slope set $S$. Neither $0$ nor $\infty$ belongs to $S$, by Lemma~\ref{lem:zero}. For an invertible $M_r$, the projective images of both columns, after applying $\sigma^{-1}$, are outside $S$, since $F_r$ permutes $S$ and both input coordinate axes lie outside $S$. A zero matrix contradicts trapping directly. For a rank-one matrix, its projective image after $\sigma^{-1}$ belongs to $S$: applying it to any member of $S$ must produce a nonzero vector with slope in $S$. Thus all its nonzero columns give the same slope inside $S$.
+
+In the ordered list $M_0,\ldots,M_{p-1}$ there are adjacent matrices of different ranks. They share a nonzero column, because one is invertible. The corresponding slope lies both inside and outside $S$, a contradiction.
+\end{proof}
+
+\subsection{At least one invertible digit}
+\begin{lemma}\label{lem:invertible}
+If $\D$ is squarefree, at least one $M_r$ is invertible.
+\end{lemma}
+\begin{proof}
+Write $H=T_{p-1}$. If $H\ne0$, then $M_0$ is invertible, since $T_0=1$, $T_{-1}=0$ and $\det M_0=H$.
+Assume $H=0$, and write $T=L+x^p U$ with $\deg L,\deg U\le p-2$ and $L(0)=1$. Consider the differential operator $\mathcal D(f)=2\D f'+\D'f$. By \eqref{eq:T}, $\mathcal D(T)=0$. As $(x^p)'=0$, we obtain
+\begin{equation}\label{eq:diffLU}
+ \mathcal D(L)+x^p\mathcal D(U)=0.
+\end{equation}
+For $\deg f\le p-2$, the degree of $\mathcal D(f)$ is at most $p$: the only possible term of degree $p+1$ has coefficient proportional to $2(p-2)+4=0$ in $F$. It follows from \eqref{eq:diffLU} that $\mathcal D(U)$ is constant and $\mathcal D(L)$ is a multiple of $x^p$.
+
+If $M_1$ is singular, its determinant gives $U'(0)=L'(0)U(0)$. Therefore $\mathcal D(U)(0)=U(0)\mathcal D(L)(0)=0$. Equation \eqref{eq:diffLU} implies that both differential expressions vanish. In particular $(\D L^2)'=L\mathcal D(L)=0$. Over the algebraic closure, a polynomial with zero derivative is a $p$th power. At each of the four distinct roots of $\D$, its multiplicity in $\D L^2$ is $1+2j$ for some $j\ge0$ and is divisible by $p$. Thus $j\ge(p-1)/2$. This implies $\deg L\ge2p-2$, contrary to $\deg L\le p-2$. Hence $M_1$ is invertible.
+\end{proof}
+By Lemmas~\ref{lem:mixed} and \ref{lem:invertible}, the squarefree case has no traps if any digit is singular. In particular any nonzero linear initial section of $g$ either has zero constant term or yields a zero coefficient at a further section. The remaining case is the one in which every $M_r$ is invertible.
+
+\section{Projective reconstruction and fixed-point counting}
+\subsection{Reciprocity and the admissible initial states}
+Assume $R\ne0$, all $M_r$ are invertible, and all first sections $C_r(g)$, $1\le r<p$, are zero-free. Let $S$ be the union of the reachable slope sets of these sections. Then $S$ is finite, nonempty, excludes $0$ and $\infty$, and every $F_r$ permutes $S$.
+
+Put $W=(1+Ax^2)T$ and $w_r=v_r+A v_{r-2}$ for $1\le r<p$. The slope of $C_r(g)$ is the slope of $\sigma^{-1}w_r$. Let $J$ denote the projective involution $s\mapsto -A/s$ with matrix
+\[
+ J=\begin{pmatrix}0&1\\-A&0\end{pmatrix}.
+\]
+The identity $\D(x)=A^2x^4\D(-1/(Ax))$ follows by expansion. Raising to the $(p-1)/2$ power and multiplying by the reciprocal numerator gives
+\begin{equation}\label{eq:recip}
+ T_{2p-2-i}=A^{p-1}(-A)^{-i}T_i,\qquad
+ W_{2p-i}=A^p(-A)^{-i}W_i,
+\end{equation}
+where $W_i=[x^i]W$. The identities are valid also for out-of-range coefficients, interpreted as zero. For clarity, $w_r=(W_r,W_{p+r})^\mathsf{T}$, and
+\[
+ w_{p-r}=-(-A)^{-r}\binom{W_{p+r}}{-A^p W_r}.
+\]
+After applying $\sigma^{-1}$ this says that $J$ exchanges the two initial slopes indexed by $r$ and $p-r$. Also, by entrywise substitution in \eqref{eq:maps},
+\begin{equation}\label{eq:recipM}
+ M_{p-1-r}=(-A)^{-r-1}J^{(p)} M_r J,
+\end{equation}
+where $J^{(p)}$ means entrywise $p$th powers. In projective semilinear notation this gives $F_{p-1-r}=JF_rJ$. It follows that $J$ permutes $S$.
+
+Let $\mathcal H$ be the group generated by the $F_r$ and $J$ in the projective semilinear group over $F$, and let $G=\mathcal H\cap\PGL_2(F)$. This is a finite normal subgroup of $\mathcal H$: it is the kernel of the homomorphism to the field automorphism group. Each element of $\mathcal H$ preserves $S$. Also $J\in G$, so $G$ moves $0$ to $\infty$.
+
+The shared column in consecutive matrices gives, for $1\le r<p$,
+\begin{equation}\label{eq:transition}
+ M_{r-1}^{-1}M_r=\begin{pmatrix}a_r&1\\b_r&0\end{pmatrix},\qquad b_r\ne0.
+\end{equation}
+Since the field automorphisms cancel in $F_{r-1}^{-1}F_r$, the linear projective element
+\begin{equation}\label{eq:U}
+ U_r=F_{r-1}^{-1}F_r J
+ =\begin{pmatrix}-A&a_r\\0&b_r\end{pmatrix}
+\end{equation}
+belongs to $G$ and fixes $0$. The inverse transport of the initial section $\sigma^{-1}w_r$ by $F_{r-1}^{-1}$ gives precisely $M_{r-1}^{-1}(v_r+A v_{r-2})=(a_r,b_r+A)^\mathsf{T}$. Its slope is in $S$. Thus both $a_r$ and $b_r+A$ are nonzero. In particular $U_r$ has distinct eigenvalues $-A,b_r$ and is nonidentity semisimple, with second fixed point
+\begin{equation}\label{eq:sr}
+ s_r=(b_r+A)/a_r\in S.
+\end{equation}
+This point is not in the $G$-orbit of $0$, since that orbit is disjoint from the invariant set $S$.
+
+\subsection{An elementary stabilizer lemma}
+\begin{lemma}\label{lem:stabilizer}
+Let $k$ be algebraically closed of odd characteristic $p$, and let $G$ be a finite subgroup of $\PGL_2(k)$. Suppose a point $o\in\PP^1(k)$ is moved by $G$, and some nonidentity semisimple $U\in G$ fixes $o$ and another point $s\notin Go$. Then $G_o$ has order prime to $p$ and is cyclic.
+\end{lemma}
+\begin{proof}
+Let $N=|G|$. A point stabilizer, after moving its fixed point to infinity, is a group of affine transformations $z\mapsto az+b$. Its multiplier homomorphism to $k^\times$ has kernel a finite additive translation group of order $u$, a power of $p$, and image a finite cyclic group of order $m$ prime to $p$. Thus its order is $um$. Exactly $u-1$ of its nonidentity elements have only one geometric fixed point, since the nonidentity translations have this property and affine transformations with multiplier different from $1$ have two fixed points.
+
+The union of all fixed points of nonidentity elements of $G$ is finite. Index its $G$-orbits by $i$, with stabilizer parameters $u_i,m_i$ as above (each $u_i$ is a power of $p$). Each orbit has size $N/(u_i m_i)$. Counting pairs consisting of a nonidentity element and a fixed point in two ways gives
+\[
+ \sum_i\frac{N}{u_i m_i}(u_i m_i-1)
+ =2(N-1)-\sum_i\frac{N}{u_i m_i}(u_i-1).
+\]
+Indeed each nonidentity projective transformation has two geometric fixed points unless it is a nonidentity unipotent, which has one, and each such unipotent is counted once in the correction term. Dividing by $N$ and rearranging yields
+\begin{equation}\label{eq:FP}
+ \sum_i\left(1+\frac{u_i-2}{u_i m_i}\right)=2-\frac2N.
+\end{equation}
+Suppose $p\mid |G_o|$ and write $|G_o|=um$, $u\ge p\ge3$. The contribution of $Go$ to \eqref{eq:FP} is strictly greater than $1$. Every other orbit in the sum contributes at least $1/2$, since for $u_i=1$ it is $1-1/m_i$ with $m_i\ge2$, and for $u_i\ge3$ it exceeds $1$. Hence there is at most one additional orbit and its stabilizer is tame (has order prime to $p$). Such an orbit exists because $s\notin Go$ and $U$ fixes $s$. Its stabilizer $G_s$ is cyclic of order $d>1$ by the multiplier map.
+
+Let $k_0=|Go|>1$, so $N=umk_0$. Substituting the two contributions into \eqref{eq:FP} gives
+\[
+ \frac1d=\frac{u-2+2/k_0}{um}<\frac1m,
+\]
+whence $d>m$. On the other hand, $G_s$ is cyclic and contains $U$. Every element of $G_s$ commutes with $U$ and fixes $s$, so it also fixes the other fixed point $o$ of $U$. Hence $G_s\subseteq G_o$. The multiplier map of $G_o$ is injective on $G_s$, since the translation kernel is a $p$-group and $G_s$ has order prime to $p$. Therefore $d\le m$, a contradiction. It follows that $p\nmid |G_o|$, and the multiplier map embeds $G_o$ in $k^\times$, proving cyclicity.
+\end{proof}
+
+Apply Lemma~\ref{lem:stabilizer} to the group $G$ over an algebraic closure of $F$, with $o=0$ and any of the elements \eqref{eq:U}. The nontrivial cyclic group $G_0$ has precisely the same two geometric fixed points for each nonidentity element: choose a generator, diagonalize its representative using its two distinct eigenlines, and observe that every nonidentity power has these eigenlines. Thus all $s_r$ in \eqref{eq:sr} coincide, at a finite nonzero point $s\in S$. Equations \eqref{eq:transition}--\eqref{eq:sr} give
+\begin{equation}\label{eq:compat}
+ b_r+A=a_rs,\qquad
+ v_r+A v_{r-2}=a_r(v_{r-1}+s v_{r-2})\quad(1\le r<p).
+\end{equation}
+This is the common-fixed-point obstruction. We now exclude it using only coefficients of the special quartic.
+
+\section{Elimination in characteristic at least five}
+Assume $p\ge5$. Write $\D=\sum_{j=0}^4d_jx^j$, where
+\[
+ (d_0,d_1,d_2,d_3,d_4)=(1,-4,4-2A+4B,4A,A^2).
+\]
+Equating coefficients of $x^{r-1}$ in $2\D T'+\D'T=0$ gives
+\begin{equation}\label{eq:rec}
+ \sum_{j=0}^4(2r-j)d_jT_{r-j}=0.
+\end{equation}
+Define $H=T_{p-1}\ne0$, $U=T_p$, and $V_r=(T_{p+r}-UT_r)/H$ for integral $r$. Then $V_{-1}=1$, $V_0=0$, and $(T_r,V_r)^\mathsf{T}$ is obtained from $v_r$ by an invertible linear transformation. In these coordinates the first equation $v_1=a_1v_0+b_1v_{-1}$ in \eqref{eq:transition} gives $a_1=T_1=2$ and $V_1=b_1=-A+2s$. Equation \eqref{eq:rec} also holds for $V_r$ in place of $T_r$: apply it at $r+p$ and $r$, subtract $U$ times the latter, and divide by $H$. In characteristic $p$, $2(r+p)-j=2r-j$.
+
+For explicitness the recurrences in the first three degrees give
+\begin{align*}
+ T_0&=1,& T_1&=2,\\
+ T_2&=A-2B+4,& T_3&=4(A-3B+2),\\
+ V_0&=0,&V_1&=-A+2s,\\
+ V_2&=-4A+6s,&
+ 3V_3&=-5A^2+8AB+8As-32A-16Bs+44s.
+\end{align*}
+For $V_2$, the term with $V_{-2}$ is multiplied by zero; the term involving $V_{-1}$ is $4A$. These equations follow by division only by units among $2,3,4,6$, so they apply to every $p\ge5$.
+
+Taking determinants in \eqref{eq:compat} in the transformed coordinates, put
+\begin{align}
+ E_r={}&(T_r+AT_{r-2})(V_{r-1}+sV_{r-2})\notag\\
+ &-(T_{r-1}+sT_{r-2})(V_r+AV_{r-2}).\label{eq:Er}
+\end{align}
+The compatibility equation implies $E_2=E_3=0$. Introduce
+\begin{align*}
+ f&=A^2-AB-4As-2A+2Bs+3s^2+2s,\\
+ k&=-A^2-2As^2+Bs^2+2s^3+s^2.
+\end{align*}
+Expanding \eqref{eq:Er} with the displayed coefficients gives the identities
+\begin{align}
+ E_2&=-2f,\label{eq:e2}\\
+ 3E_3&=8\big((A-2B+2s-2)f-3k\big),\label{eq:e3}\\
+ s^2f+(A-2s)k&=-(A-s)^2(A+s^2).\label{eq:elim}
+\end{align}
+These are polynomial identities over $\mathbb Z$ after the indicated denominators are cleared. For example, the left side of \eqref{eq:elim} simplifies to $-A^3+2A^2s-A^2s^2-As^2+2As^3-s^4$, the expansion of its right side. The supplementary identity checker verifies all three identities by exact polynomial arithmetic; they may equally be checked by expansion.
+
+As $p\ge5$, equations \eqref{eq:e2} and \eqref{eq:e3} imply $f=k=0$. Equation \eqref{eq:elim} then gives $A=s$ or $A=-s^2$. In the first case $f=sB$, a contradiction since $s$ and $B$ are nonzero. In the second case $k=s^2(B+(s+1)^2)$, so $B=-(s+1)^2$. But $t=-s$ is then a common root of $t^2+A$ and $(t-1)^2+B$, contrary to $R\ne0$. This excludes the hypothesized invariant set $S$ for every $p\ge5$.
+
+\section{Elimination in characteristic three}
+Now let $p=3$, allowing arbitrary extension degree $e$. The preceding elimination used the third nonzero digit and division by $3$, neither of which is available in this characteristic. Instead we use the semilinear normalizer of the point stabilizer. Here $T=\D$. With $d=1+A+B$, the three raw matrices are
+\[
+ M_0=\begin{pmatrix}1&0\\A&d\end{pmatrix},\quad
+ M_1=\begin{pmatrix}2&1\\A^2&A\end{pmatrix},\quad
+ M_2=\begin{pmatrix}d&2\\0&A^2\end{pmatrix}.
+\]
+The assumption that all are invertible implies $d\ne0$ and $A\ne2$. Set $\lambda=(2-A)/d\ne0$. Matrix multiplication gives $a_1=2$, $b_1=-A\lambda$ in \eqref{eq:transition}. Equation \eqref{eq:compat} gives $s=A(\lambda-1)$ in characteristic three.
+
+The semilinear permutation $F_2$ fixes $0$. Because $G$ is normal in $\mathcal H$, conjugation by $F_2$ preserves $G_0$ (the subgroup of $G$ fixing $0$). Hence $F_2$ permutes the set of points fixed by $G_0$; on $\PP^1(F)$ this set is precisely $\{0,s\}$. Since $F_2$ fixes $0$, it fixes $s$. In terms of the matrix $M_2$, this says
+\[
+ s=\left(\frac{A^2s}{d+2s}\right)^{1/3}.
+\]
+The denominator is nonzero because $F_2(s)$ is finite. Cubing and dividing by $s\ne0$ gives $s^2(d+2s)=A^2$. Substituting the expressions for $d$ and $s$ and multiplying by $\lambda/A^2$ yields, in characteristic three,
+\begin{align}
+ 0&=(\lambda-1)^2(2-A+2A\lambda(\lambda-1))-\lambda\notag\\
+  &=-(\lambda+1)^2\big(A(\lambda^2+\lambda+1)+1\big).\label{eq:p3first}
+\end{align}
+On the other hand, substituting $B=d-1-A$ into $R$ and reducing modulo $3$ gives $R=A^2-Ad+A+d^2$. Multiplication by $\lambda^2$ and substitution of $d$ give the identity
+\begin{equation}\label{eq:p3resultant}
+ R\lambda^2=(A+1)\big(A(\lambda^2+\lambda+1)+1\big).
+\end{equation}
+Since $R\ne0$ and $\lambda\ne0$, the second factor in \eqref{eq:p3first} is nonzero. Thus $\lambda=-1$, so $d=A+1$ and $B=0$. This contradiction completes the elimination also in characteristic three. In particular the argument did not assume that any coefficients were fixed by the prime-field Frobenius.
+
+\section{Constructive escape and a witness bound}
+The preceding argument proves that not all first sections $C_r(g)$ for $1\le r<p$ are zero-free. Indeed in the singular case this follows from Lemmas~\ref{lem:mixed} and \ref{lem:invertible}, and in the invertible case it follows from Sections 3--5. Therefore at least one such section has a zero coefficient.
+
+The following search computes an index. First compute $T$ and the $p$ matrices in \eqref{eq:maps}. For each $r=1,\ldots,p-1$, compute the initial vector $\sigma^{-1}(v_r+A v_{r-2})$. If its constant coordinate is zero, return $n=r$. Otherwise use its slope as a starting vertex in a multi-source breadth-first search. At each finite slope $s$, for each $j=0,\ldots,p-1$, compute $F_j(1,s)^\mathsf{T}$ as in \eqref{eq:maps}. A zero constant coordinate is success; otherwise normalize the vector to constant coordinate $1$ and enqueue the slope if unseen. Store the incoming digit and predecessor (or the initial digit) for each newly encountered state. All transitions preserve proportionality by nonzero scalars, including semilinear transitions, so this normalization loses no information about coefficient vanishing.
+
+A successful path exists by the previous sections. A shortest successful path from the initial family cannot revisit a finite slope: the intervening transitions may be omitted, without changing the final projective state or its zero constant coordinate. There are $q$ finite slopes, so such a path uses at most $q$ further digits after its initial digit. If the digit word is $(r_0,r_1,\ldots,r_\ell)$, with $r_0\ne0$, return $n=\sum_{j=0}^\ell r_jp^j$. By the definition of Cartier sections, the final constant coordinate on the unnormalized path is $\sigma^{-(\ell+1)}([x^n]g)$, so the result certifies a zero coefficient. The first coefficients are $[x^0]g=1$ and $[x^1]g=2$, and thus $n\ge2$ even if the digit word ends with zeros. Consequently
+\[
+ 2\le n<p^{q+1}.
+\]
+The search visits at most $q$ finite states and tests at most $pq$ outgoing transitions, in addition to the initial sections and polynomial computation. If $F_0=\F_p(A,B)$ is a proper subfield, the formal coefficients of $g$ lie in $F_0$, and all constructions can be performed in $F_0$ instead. This proves Theorem~\ref{thm:escape}.
+
+\section{Laurent reconstruction and proof of the main theorem}
+\subsection{Approximation exponents and amplification}
+For $\gamma$ the chosen square root of a monic separable quadratic $D_\gamma(t)$, and $0\ne M\in F[t]$, write
+\[
+ \frac{M}{\gamma}=P+E,\qquad P\in F[t],\quad 0\ne E\in t^{-1}F[[t^{-1}]].
+\]
+The fractional part is nonzero because $D_\gamma$ has two simple roots over an algebraic closure and therefore cannot be a square in $F(t)$. Define the integer $\kappa_\gamma(M)\ge0$ by $\deg E=-\kappa_\gamma(M)-1$. For two radicals $\alpha,\beta$ put
+\begin{equation}\label{eq:Lambda}
+ \Lambda(M)=\kappa_\alpha(M)+\kappa_\beta(M)-\deg M.
+\end{equation}
+Then $|M|\|M/\alpha\|\|M/\beta\|=q^{-\Lambda(M)-2}$.
+\begin{lemma}[Frobenius amplification]\label{lem:amp}
+For every $Q=q^m$, $m\ge0$, one has $\kappa_\gamma(M^Q)=Q\kappa_\gamma(M)$ and hence $\Lambda(M^Q)=Q\Lambda(M)$.
+\end{lemma}
+\begin{proof}
+The identity $\gamma^{Q-1}=D_\gamma^{(Q-1)/2}$ gives
+\[
+ M^Q/\gamma=D_\gamma^{(Q-1)/2}(P^Q+E^Q).
+\]
+The first summand is polynomial. The second has degree
+\[
+ (Q-1)+Q(-\kappa_\gamma(M)-1)=-Q\kappa_\gamma(M)-1,
+\]
+so it is entirely fractional, with the claimed leading exponent. The conclusion follows from \eqref{eq:Lambda}.
+\end{proof}
+In particular it suffices to construct a single positive-degree witness with $\Lambda(M)\ge1$.
+
+\subsection{Distinct centres and coprime radicands}
+First normalize the centres to $0,1$. Put
+\[
+ \alpha=\sqrt{t^2+A},\qquad \beta=\sqrt{(t-1)^2+B},
+\]
+and assume $R\ne0$. Set $u=t+\alpha$, $v=t-\alpha$, so $u+v=2t$, $uv=-A$, and $u-v=2\alpha$. Define $P_n=(u^n+v^n)/2$ for $n\ge0$. These are the Dickson polynomials of the first kind, normalized by $P_n(t)=D_n(2t,-A)/2$ (the Dickson convention $D_0=2$). They satisfy $P_0=1$, $P_1=t$, and
+\begin{equation}\label{eq:Dickson}
+ P_{n+1}=2tP_n+AP_{n-1}\quad(n\ge1).
+\end{equation}
+Induction in \eqref{eq:Dickson} shows that $P_n$ has degree $n$ and leading coefficient $2^{n-1}$ for $n\ge1$. The quotient $(u^n-v^n)/(u-v)$ is polynomial: it is the symmetric sum $\sum_{i=0}^{n-1}u^{n-1-i}v^i$, which satisfies the same recurrence with initial values $0,1$ at $n=0,1$. Direct subtraction gives
+\[
+ \frac{P_n}{\alpha}-\frac{u^n-v^n}{u-v}=\frac{v^n}{\alpha}.
+\]
+Because $u$ has leading term $2t$ and $v=-A/u$, the right side has degree $-n-1$. Thus $\kappa_\alpha(P_n)=n$.
+
+Define the linear functional $\ell_B(P)=[t^{-1}](P/\beta)$ on $F[t]$. Expanding the resolvent in the formal variable $z^{-1}$ shows
+\begin{equation}\label{eq:resolvent}
+ \ell_B((z-t)^{-1})=\sum_{j\ge0}\ell_B(t^j)z^{-j-1}
+ =((z-1)^2+B)^{-1/2},
+\end{equation}
+where the right side has leading term $z^{-1}$. The last equality holds because $\ell_B(t^j)$ is the coefficient of $t^{-j-1}$ in $1/\beta$. The generating function of \eqref{eq:Dickson}, or the two geometric series in $u$ and $v$, gives
+\[
+ 1+2\sum_{n\ge1}P_n(t)x^n=\frac{1+Ax^2}{1-2tx-Ax^2}.
+\]
+Put $z=(1-Ax^2)/(2x)$, whose inverse belongs to $xF[[x]]$. Applying $\ell_B$ coefficientwise and using \eqref{eq:resolvent} yields
+\begin{align*}
+ 1+2\sum_{n\ge1}\ell_B(P_n)x^n
+ &=\frac{1+Ax^2}{2x}\big((z-1)^2+B\big)^{-1/2}\\
+ &=\frac{1+Ax^2}{\sqrt{(1-2x-Ax^2)^2+4Bx^2}}=g(x).
+\end{align*}
+Here $\ell_B(1)=1$, and the square-root sign is fixed by the constant term of $g$. Theorem~\ref{thm:escape} provides $n\ge2$ with $[x^n]g=0$. Hence $\ell_B(P_n)=0$ and $\kappa_\beta(P_n)\ge1$. Thus $\Lambda(P_n)\ge n+1-n=1$, as required.
+
+\subsection{Common roots}
+Suppose the normalized radicands share a root $c$. Their difference is linear with nonzero leading coefficient $2$, so $c\in F$. Put $y=t-c$. Then
+\[
+ \alpha=y\sqrt{1+2c/y},\qquad
+ \beta=y\sqrt{1+2(c-1)/y}.
+\]
+Both $2c$ and $2(c-1)$ are nonzero, since $A,B\ne0$. Choose any $Q=q^m>3$ and $M=y^{(Q+1)/2}$. For $a'=2c$ or $2(c-1)$, we have $(a')^Q=a'$ because $a'\in F$ and $Q=q^m$. Frobenius and the chosen constant term of the square root imply
+\begin{align*}
+ \frac{M}{y\sqrt{1+a'/y}}
+ &=(y+a')^{(Q-1)/2}(1+a'/y^Q)^{-1/2}\\
+ &=(y+a')^{(Q-1)/2}\left(1-\frac{a'}2y^{-Q}+O(y^{-2Q})\right).
+\end{align*}
+The first polynomial factor is exactly the polynomial part in $y$, and the remainder has leading degree $-(Q+1)/2$. Translation from $y$ to $t$ preserves polynomial parts and the degrees of negative Laurent series. Thus both approximation exponents are $(Q-1)/2$, so $\Lambda(M)=(Q-3)/2\ge1$.
+
+\subsection{Equal centres and affine normalization}
+If the two centres coincide at $a$, set $y=t-a$ and $M=y$. Then each quotient has the form $(1+C/y^2)^{-1/2}=1-(C/2)y^{-2}+O(y^{-4})$ with $C\ne0$, giving both approximation exponents equal to $1$ and $\Lambda(M)=1$.
+
+For distinct arbitrary centres $a,b$, let $c=b-a\ne0$ and substitute $t=a+cz$. The two radicals become $c\sqrt{z^2+A/c^2}$ and $c\sqrt{(z-1)^2+B/c^2}$ with the prescribed leading terms. Substitution by an invertible affine linear polynomial preserves polynomial degree and carries negative Laurent series of a given degree to negative Laurent series of the same degree; nonzero scalar factors do not change the norm. Thus a witness in $F[z]$ gives a witness in $F[t]$ by substituting $z=(t-a)/c$, with the same $\Lambda$. The normalized cases above exhaust all possibilities. Lemma~\ref{lem:amp} now proves \eqref{eq:power} and Theorem~\ref{thm:main}.
+
+\section{From reciprocal radicals to genus-zero quadratic pairs}
+\label{sec:genus}
+\subsection{Rational multiples and exact power savings}
+The witness constructed in Section 7 satisfies both $\kappa_\alpha(M)\ge1$ and $\kappa_\beta(M)\ge1$; indeed this holds in each of the three constructions. Write $d_M=\deg M$ and $L_M=\Lambda(M)>0$. In the following degree computation the field need not be finite.
+\begin{lemma}[Polynomial multipliers]\label{lem:multiplier}
+Let $\gamma$ be a monic separable quadratic radical and let $M$ be a nonzero polynomial with $\kappa_\gamma(M)>0$. For every nonzero polynomial $R_0$ and every sufficiently large $Q=p^m$,
+\[
+ \deg\fracpart{R_0M^Q\gamma}=\deg R_0+1-Q\kappa_\gamma(M).
+\]
+\end{lemma}
+\begin{proof}
+With $M/\gamma=P+E$ as in Section 7.1, the identity used in Lemma~\ref{lem:amp} holds for every power $Q$ of the characteristic. Multiplying by $R_0\gamma^2$ gives
+\[
+ R_0M^Q\gamma=R_0D_\gamma^{(Q+1)/2}P^Q
+             +R_0D_\gamma^{(Q+1)/2}E^Q.
+\]
+The first term is polynomial; the second is nonzero of degree $\deg R_0+1-Q\kappa_\gamma(M)$, negative for sufficiently large $Q$. This proves the equality, not merely an upper bound.
+\end{proof}
+
+\begin{corollary}\label{cor:fieldpair}
+Let $F$ be a finite field of odd characteristic. Let $D_1,D_2\in F[t]$ be separable quadratics with square leading coefficients. For arbitrary irrational elements $\theta\in F(t)(\sqrt{D_1})$ and $\phi\in F(t)(\sqrt{D_2})$, embedded in the Laurent field, the Littlewood property holds with a positive power saving.
+\end{corollary}
+\begin{proof}
+Completing squares and absorbing nonzero square constants, use the two monic radicals $\alpha,\beta$ from Theorem~\ref{thm:main}. Write
+\[
+ \theta=(a_1+b_1\alpha)/c_1,\qquad
+ \phi=(a_2+b_2\beta)/c_2,
+\]
+where $a_i,b_i,c_i\in F[t]$ and $b_ic_i\ne0$. Choose the witness $M$ above, put $C=c_1c_2$, and take $N_Q=CM^Q$ with $Q=q^m$. Modulo $F[t]$ the two products are $c_2b_1M^Q\alpha$ and $c_1b_2M^Q\beta$. Lemma~\ref{lem:multiplier} implies
+\begin{equation}\label{eq:genusquant}
+ |N_Q|\,\|N_Q\theta\|\,\|N_Q\phi\|=q^{c_* - QL_M},
+\end{equation}
+where $c_*=2+\deg C+\deg(c_2b_1)+\deg(c_1b_2)$. This holds for all sufficiently large $Q$. Since $\deg N_Q=\deg C+Qd_M$, the product equals a fixed positive constant times $|N_Q|^{-L_M/d_M}$. In particular, taking $C=1$ for the radicals themselves gives exactly $q^{2-QL_M}$.
+\end{proof}
+
+\subsection{Geometric characterization and descent}
+\begin{proof}[Proof of Theorem~\ref{thm:genus}, positive direction]
+Suppose first that $K$ is algebraic over $\F_p$. Then $K$ is perfect. Every separable quadratic extension of $K(t)$ is generated by the square root of a squarefree polynomial $D\in K[t]$, obtained by removing square factors and clearing denominators in its square class. The Laurent embedding implies that $\deg D$ is even and that its leading coefficient is a square in $K$, because these are necessary conditions on the leading term of a Laurent square. A constant $D$ cannot give a nontrivial quadratic extension embedded in the Laurent field. If $\deg D=2h>0$, its smooth projective curve has genus $h-1$: over an algebraic closure the cover of the projective line is separable and tamely ramified exactly at the $2h$ distinct finite roots and unramified at infinity. Riemann--Hurwitz gives $2g-2=-4+2h$. Thus genus zero forces $h=1$.
+
+For a pair of genus-zero quadratic Laurent irrationals, choose the two radicands and expressions with polynomial numerators and denominators as in Corollary~\ref{cor:fieldpair}, including their square leading coefficients and chosen square roots. All finitely many coefficients belong to some finite subfield $F\subset K$. The uniquely specified Laurent radicals and the rational combinations then belong to $F((t^{-1}))$. Apply Corollary~\ref{cor:fieldpair} over $F$ and regard its polynomial denominators as elements of $K[t]$. Degrees and polynomial parts do not change; replacing $q$ by the prescribed base $\rho$ in the product formula proves the quantitative assertion of Theorem~\ref{thm:genus}. In particular (1) implies (2). Every monic separable quadratic with a Laurent square root defines a genus-zero quadratic field (the conic has a rational point at infinity), so (2) implies (3) over any $K$ of odd characteristic. The converse follows from Section 9.
+\end{proof}
+
+\section{The first-kind criterion and transcendental counterexamples}\label{sec:counter}
+The exact amplification of the first kind predates the finite-field escape argument and is valid in arbitrary odd characteristic. We prove its converse for radical pairs and use a specialization of a square coefficient matrix to explain why algebraicity of the constant field is essential.
+\subsection{The first-kind orders and a converse}
+Let $K$ be any field of characteristic $p>2$ and $\alpha=\sqrt{t^2+A}$, $\beta=\sqrt{(t-1)^2+B}$ with $A,B\ne0$. The monic radicals have their leading term $t$. All definitions of $\kappa$ and $\Lambda$ in Section 7 make sense over $K$. The proof of Lemma~\ref{lem:amp} works unchanged for $Q=p^m$. For either radical the polynomials $P_n$ of Section 7.2 (shift the variable by $1$ for $\beta$) have degree $n$ and satisfy $\kappa_\gamma(P_n)=n$. They form a triangular basis. If $M=\sum_j\mu_jP_j$ is nonzero, then
+\begin{equation}\label{eq:basiskappa}
+ \kappa_\gamma(M)=\min\{j:\mu_j\ne0\} \le\deg M.
+\end{equation}
+Indeed the fractional part of each $P_j/\gamma$ has distinct leading degree $-j-1$, so the largest such degree in a nonzero linear combination cannot cancel. This includes $P_0=1$. The coefficients of both basis transformations are polynomials in the respective parameters over $\mathbb Z[1/2]$, since the leading coefficients of $P_j$ are fixed units and triangular elimination uses only these units.
+
+For a nonzero polynomial $N$, define
+\[
+ \mathcal L(N)=\deg N+\deg\fracpart{N\alpha}+\deg\fracpart{N\beta}.
+\]
+\begin{proposition}[First-kind witness equivalence]\label{prop:equiv}
+For this normalized pair, the following are equivalent: the Littlewood property for the radicals; the Littlewood property for their reciprocals; and the existence of a polynomial $M$ with $\Lambda(M)\ge1$. If no such witness exists, the reciprocal product is at least $\rho^{-2}$ and the radical product is at least $\rho^{-4}$ for every nonzero denominator.
+\end{proposition}
+\begin{proof}
+For the reciprocals the product is $\rho^{-\Lambda(M)-2}$; a witness implies its convergence to zero by exact Frobenius scaling, while a product tending to zero necessarily gives a witness. By \eqref{eq:basiskappa}, $\Lambda(M)>0$ forces both approximation orders to be positive. Lemma~\ref{lem:multiplier} therefore gives the radical product $\rho^{2-Q\Lambda(M)}$ for all sufficiently large $Q=p^m$.
+
+Conversely, if some $N$ has $\mathcal L(N)\le-5$, take $Q=p^m\ge7$ and
+\[
+ M=N^Q(D_\alpha D_\beta)^{(Q+1)/2}.
+\]
+With $N\alpha=P_1+E_1$ and $N\beta=P_2+E_2$, one has
+\[
+ M/\alpha=D_\beta^{(Q+1)/2}(P_1^Q+E_1^Q)
+\]
+and the analogous identity for $\beta$. Taking fractional parts can only lower degree, hence $\kappa_\alpha(M)\ge-Q\deg E_1-Q-2$ and $\kappa_\beta(M)\ge-Q\deg E_2-Q-2$. The degree of $M$ is $Q\deg N+2(Q+1)$. Consequently
+\[
+ \Lambda(M)\ge-Q\mathcal L(N)-4Q-6\ge Q-6\ge1.
+\]
+If the radical infimum is zero such an $N$ exists, and if no witness exists then every $\mathcal L(N)\ge-4$. This gives both lower bounds.
+\end{proof}
+
+\subsection{A square system of coefficient constraints}
+For integers $a,b\ge1$, use the two Dickson bases in \eqref{eq:basiskappa} to define the linear map from polynomials of degree at most $a+b-1$ to $K^{a+b}$, sending a polynomial to its first $a$ coefficients in the $\alpha$-basis and its first $b$ coefficients in the $\beta$-basis. In the monomial basis let $\mathcal B_{a,b}(A,B)$ denote its square matrix. Its determinant is a polynomial in $A,B$ over $\mathbb Z[1/2]$. The kernel is precisely the space of polynomials satisfying the two required first-kind order constraints (including zero).
+
+A positive first-kind witness is equivalent to singularity of at least one of these matrices: in one direction $\deg M\le a+b-1$ and $\kappa_\alpha(M)\ge a$, $\kappa_\beta(M)\ge b$ give $\Lambda(M)\ge1$. In the other direction take $a=\kappa_\alpha(M)$ and $b=\deg M+1-a$; both are positive and $b\le\kappa_\beta(M)$. This is the square, codimension-one test of the first-kind formulation.
+
+Equivalently, for $M\ne0$, $\kappa_\gamma(M)\ge a$ if and only if $[t^{-1}](t^j M/\gamma)=0$ for $0\le j<a$. Thus the witness is a non-normal index of the two moment functionals with Cauchy transforms $1/\alpha,1/\beta$. This interpretation fits the older normality and transference framework of de Mathan \cite{dM79,dM81}; the relevant feature here is exact first-kind Frobenius amplification.
+
+\begin{theorem}[Transcendental constant-field counterexamples]\label{thm:transcendental}
+Let $s\in K$ be transcendental over $\F_p$, and take nonzero $A,B\in s\F_p[s]$. Then for every nonzero $N\in K[t]$,
+\[
+ |N|\,\|N/\alpha\|\,\|N/\beta\|\ge\rho^{-2},\qquad
+ |N|\,\|N\alpha\|\,\|N\beta\|\ge\rho^{-4}.
+\]
+\end{theorem}
+\begin{proof}
+We specialize the polynomial basis-change matrices at $A=B=0$; this is a specialization of their entries, not a claim about irrationality or first-kind orders for the resulting rational functions. By the Dickson recurrence, the specialized bases consist of $1$ and $2^{j-1}t^j$ for $j\ge1$, and $1$ and $2^{j-1}(t-1)^j$ for $j\ge1$, respectively. The kernel of the specialized matrix $\mathcal B_{a,b}(0,0)$ consists of polynomials of degree at most $a+b-1$ divisible by both $t^a$ and $(t-1)^b$. These polynomials are coprime, and their product has degree $a+b$, so that kernel is zero in every odd characteristic. Hence the determinant at $(0,0)$ is nonzero in $\F_p$.
+
+Substituting $A,B\in s\F_p[s]$ gives a determinant polynomial in $s$ whose constant coefficient is that nonzero value. Transcendence means it remains nonzero in $K$, for every $a,b$. No first-kind witness exists over $K$. Apply Proposition~\ref{prop:equiv} to obtain the bounds.
+\end{proof}
+The radicands with $A=s$, $B=s^2$ are separable quadratics with square leading coefficients, and their square-root fields are genus-zero conics with rational points at infinity. Thus if $K$ is not algebraic over $\F_p$, condition (3) of Theorem~\ref{thm:genus} fails. Together with Section 8 this completes the dichotomy. The counterexample does not contradict the finite-field theorem: its proof of escape uses a finite set of projective states, a property unavailable for these transcendental parameters.
+
+\section{Frobenius bootstrap and higher-degree constructions}\label{sec:higher}
+This section is independent of the projective escape theorem. Let $K$ have characteristic $p>2$, and let $D_1,D_2\in K[t]$ be nonsquares of positive even degrees $d_1,d_2$ and square leading coefficients. Write $\gamma_i=\sqrt{D_i}\in K((t^{-1}))$ with a chosen leading term. Degrees of nonzero fractional parts are finite since the radicals are irrational. Set
+\[
+ L_0(N)=\deg N+\sum_{i=1}^2\deg\fracpart{N\gamma_i}.
+\]
+\subsection{The one-certificate Frobenius bootstrap}
+\begin{lemma}[Polynomial residual]\label{lem:residual}
+If $P$ is a polynomial having the degree and leading coefficient of $N\gamma_i$, then, with $e_i=d_i/2$,
+\[
+ \deg(P-N\gamma_i)=\deg(P^2-D_iN^2)-\deg N-e_i.
+\]
+If this degree is negative, $P$ is the polynomial part of $N\gamma_i$.
+\end{lemma}
+\begin{proof}
+Since $2\ne0$, the degree of $P+N\gamma_i$ equals $\deg N+e_i$. Factor the nonzero residual as $(P-N\gamma_i)(P+N\gamma_i)$ and subtract degrees.
+\end{proof}
+\begin{theorem}[Frobenius bootstrap]\label{thm:bootstrap}
+Let $G_*=\operatorname{lcm}(D_1,D_2)$ be monic, let $d_*=\deg G_*$, and put $c_0=(3d_*-d_1-d_2)/2$. The radical pair has the Littlewood property if and only if some nonzero polynomial $N_0$ satisfies $L_0(N_0)+c_0<0$. Such a seed is amplified by
+\[
+ N_{k+1}=N_k^p G_*^{(p-1)/2}.
+\]
+Writing $n_0=\deg N_0$, $\eta=-(L_0(N_0)+c_0)>0$, we have
+\[
+ L_0(N_k)+c_0\le-\eta p^k,\qquad
+ \deg N_k=(n_0+d_*/2)p^k-d_*/2.
+\]
+In particular the saving exponent is $\eta/(n_0+d_*/2)>0$.
+\end{theorem}
+\begin{proof}
+Write $N_k\gamma_i=P_i+E_i$ with $P_i$ polynomial and $E_i$ strictly negative. As $\gamma_i^p=\gamma_i D_i^{(p-1)/2}$,
+\[
+ N_{k+1}\gamma_i=(P_i^p+E_i^p)(G_*/D_i)^{(p-1)/2}.
+\]
+The first summand is polynomial, and the fractional part of the second has degree at most $p\deg E_i+(p-1)(d_*-d_i)/2$. Add these two estimates and the exact degree of $N_{k+1}$ to obtain
+\[
+ L_0(N_{k+1})\le pL_0(N_k)+(p-1)c_0.
+\]
+Iteration and the degree recurrence give the claims, with unbounded degrees since $d_*>0$. Conversely an infimum of zero implies $L_0(N)$ arbitrarily negative. This yields a seed and completes the equivalence.
+\end{proof}
+In particular the original product version, valid without an LCM computation, uses $G_*=D_1D_2$ instead of the monic LCM, $c_0=d_1+d_2$, and the sequence $N_{k+1}=N_k^p(D_1D_2)^{(p-1)/2}$. The same proof applies, including when the radicands are not monic. The LCM is an improvement whenever they share a factor. For quadratic radicands the residual test of Lemma~\ref{lem:residual} gives $L_0(N)+4=\deg R_1+\deg R_2-\deg N+2$ with $R_i=P_i^2-D_iN^2$ for the two polynomial parts.
+
+\subsection{Shared square parts and simultaneous tuples}
+\begin{theorem}[Shared square part]\label{thm:shared}
+Let $S,H_1,\ldots,H_m\in K[t]$, with $h=\deg S\ge1$, $H_i\ne0$ and $r_i=\deg H_i<h$. Put $D_i=S^2+H_i$, and choose $\gamma_i=\sqrt{D_i}$ with leading term $S$. For $Q=p^k$ and sufficiently large $k$,
+\begin{align*}
+ N_Q&=S^Q,\quad P_{i,Q}=D_i^{(Q+1)/2},\\
+ \deg\fracpart{N_Q\gamma_i}&=h+Q(r_i-h),\\
+ |N_Q|\prod_{i=1}^{m}\|N_Q\gamma_i\|&=\rho^{mh+Q(\sum_i r_i-(m-1)h)}.
+\end{align*}
+Thus if $\sum_i r_i<(m-1)h$, the simultaneous product tends to zero, with exponent $(m-1)-\sum_i r_i/h$ in terms of $|N_Q|$.
+\end{theorem}
+\begin{proof}
+The radicands are nonsquares: if $J^2=D_i$ with $J$ polynomial and leading term $S$, then $(J-S)(J+S)=H_i$ contradicts $\deg H_i<h$ because $\deg(J+S)=h$. A rational square root of a polynomial would also be polynomial. The Laurent square roots exist by expansion at infinity, since the leading square coefficient is a square and $2$ is invertible. Frobenius gives the exact identity $P_{i,Q}^2-D_iN_Q^2=D_iH_i^Q$. The leading terms of the two approximants match, and Lemma~\ref{lem:residual} gives $2h+Qr_i-Qh-h=h+Q(r_i-h)$, eventually negative. Sum the degrees to obtain the product formula.
+\end{proof}
+For example, $S=t^5+t$, $H_1=t^2+1$, $H_2=t+1$ give the exact product $\rho^{10-2Q}$ for large $Q$, with denominator $(t^5+t)^Q$.
+
+\subsection{Common factors}
+\begin{theorem}[Common factor]\label{thm:commonfactor}
+Let $S,H_1,H_2$ satisfy the same degree restrictions as in Theorem~\ref{thm:shared}, and suppose $D_i=S(S+H_i)$ are nonsquares. If $2(r_1+r_2)<h$, then the pair of radicals with leading term $S$ satisfies Littlewood along $N_Q=S^{(Q-1)/2}$, with
+\[
+ |N_Q|\,\|N_Q\gamma_1\|\,\|N_Q\gamma_2\|
+ =\rho^{r_1+r_2}|N_Q|^{-\delta},\qquad
+ \delta=1-2(r_1+r_2)/h>0,
+\]
+for sufficiently large powers $Q$ of $p$.
+\end{theorem}
+\begin{proof}
+Use $P_{i,Q}=(S+H_i)^{(Q+1)/2}$. Its leading term matches $N_Q\gamma_i$. The residual is $(S+H_i)H_i^Q$, since $(S+H_i)^Q-S^Q=H_i^Q$. Lemma~\ref{lem:residual} gives error degree $Qr_i-(Q-1)h/2$, negative for large $Q$ by the hypothesis. The sum of the two error degrees and the denominator degree is $Q(r_1+r_2)-(Q-1)h/2$. Rewriting it proves the identity. In degree two with a shared linear factor this construction gives the original radical product $|N_Q|^{-1}$, in contrast to the different reciprocal witness used in Section 7.3.
+\end{proof}
+
+\subsection{Different square parts and common numerator multiples}
+\begin{theorem}[Common numerator multiple]\label{thm:commonnumerator}
+For the nonsquare even-degree radicands of Section 10, choose $U_i,V_i\in K[t]\setminus\{0\}$ such that $U_i$ and $V_i\gamma_i$ have matching leading terms. Write
+\begin{align*}
+ h_i&=\deg U_i,\qquad H_i=D_iV_i^2-U_i^2,\qquad r_i=\deg H_i,\\
+ C_*&=\operatorname{lcm}(U_1,U_2),\qquad \ell=\deg C_*.
+\end{align*}
+Suppose $\Gamma=2h_1+2h_2-r_1-r_2-3\ell>0$. Then $N_Q=C_*^Q$ for powers $Q$ of $p$ gives, for all sufficiently large $Q$,
+\[
+ |N_Q|\,\|N_Q\gamma_1\|\,\|N_Q\gamma_2\|
+ =\rho^{(d_1+d_2)/2-\Gamma Q}
+ =\rho^{(d_1+d_2)/2}|N_Q|^{-\Gamma/\ell}.
+\]
+\end{theorem}
+\begin{proof}
+All residuals $H_i$ are nonzero by nonsquareness. Take
+\[
+ P_{i,Q}=(C_*/U_i)^Q D_i^{(Q+1)/2}V_i^Q.
+\]
+The leading terms agree with $N_Q\gamma_i$ and Frobenius gives
+\[
+ P_{i,Q}^2-D_iN_Q^2=D_i(C_*/U_i)^{2Q}H_i^Q.
+\]
+Lemma~\ref{lem:residual} gives error degree $d_i/2+Q(\ell-2h_i+r_i)$. Since $r_i\ge0$ and $h_i\le\ell$, each $2h_i-r_i\le2\ell$. Their sum exceeds $3\ell$, so each exceeds $\ell$. Both error degrees are eventually negative, and adding them to $Q\ell$ proves the formula. Also $\ell>0$, since $h_i=\deg V_i+d_i/2>0$.
+\end{proof}
+A useful special case takes $U_i=S_i$, $V_i=1$, $D_i=S_i^2+H_i$ with $\deg H_i<\deg S_i$. It yields a saving whenever $3\deg\operatorname{lcm}(S_1,S_2)<2\deg S_1+2\deg S_2-\deg H_1-\deg H_2$. For instance, $S_1=t^4$, $S_2=t^4+t^3$, $H_1=1$, $H_2=2$ give $\ell=5$, $\Gamma=1$ in every odd characteristic. The product is $\rho^{8-Q}$ along $(t^4(t+1))^Q$ for sufficiently large $Q$. These sufficient criteria do not assert that all higher-genus pairs satisfy Littlewood.
+
+\section{Scope, examples and reproducibility}
+\subsection{Why the numerator matters}
+The stronger assertion that every slope escapes for every squarefree non-even quartic is false over extension fields. In characteristic three take $A=1$, $B=2$. Then $R=2$ and $\D=1+2x+x^2+x^3+x^4$, which is squarefree and non-even. Its three raw digit matrices are
+\[
+ \begin{pmatrix}1&0\\1&1\end{pmatrix},\quad
+ \begin{pmatrix}2&1\\1&1\end{pmatrix},\quad
+ \begin{pmatrix}1&2\\0&1\end{pmatrix}.
+\]
+All three have determinant $1$ in $\F_3$. Over $\F_9$, each associated semilinear map preserves $\PP^1(\F_3)$ and its complement: both the matrix and inverse Frobenius preserve these sets. For any $s\in\F_9\setminus\F_3$, every successive linear section of $(1+sx)h$ has finite slope, so this series has no zero coefficient. In contrast, the distinguished numerator does escape: one computes $[x^4](1+x^2)h=0$. This illustrates why global transitivity or arbitrary-slope escape is not a suitable premise for the theorem.
+
+\subsection{Exact supplementary checks}
+The supplementary scripts use exact polynomial and finite-field arithmetic. The separate independent audit archive contains a second implementation of the field arithmetic, Cartier sections, Laurent expansions and elimination checks. Its saved log lists 135,279 coprime parameter pairs across 23 fields through $q=243$, all with successful certificates. This is the sum of the actual per-field counts in that log; it is not a new census run for this manuscript. The symbolic script checks reciprocity, the coefficient recurrences, \eqref{eq:e2}--\eqref{eq:elim}, and the identities \eqref{eq:p3first}--\eqref{eq:p3resultant}. A separate implementation constructs the finite fields using irreducible moduli, runs the semilinear search, and replays each digit certificate using the unnormalized polynomial numerator. For indices at most $100$ it also computes the coefficient independently by solving $\D h^2=1$ recursively. Table~\ref{tab:checks} records the regression checks supplied with the proof. None of these finite computations is an assumption of the general theorem.
+\begin{table}[htbp]
+\centering
+\caption{Exact checks for all nonzero coprime parameter pairs in the indicated fields. ``Direct'' counts certificates also checked by the series recurrence.}
+\label{tab:checks}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & Certificates & Direct & Max. digits & Max. returned $n$\\
+\midrule
+3&3&3&2&5\\
+5&13&12&3&106\\
+7&31&31&3&57\\
+9&57&57&4&73\\
+11&91&87&2&112\\
+13&133&111&2&160\\
+25&553&482&4&556\\
+27&651&561&6&577\\
+49&2257&1481&4&2206\\
+\midrule
+Total&3789&2825&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation and limitations}
+The proof recovers an arithmetic obstruction from adjacent projective maps, rather than proving transitivity on the projective line. In particular, the shared-column identity \eqref{eq:transition}, combined with the numerator's reciprocal symmetry, transports the initial data back into a point stabilizer. This is the specific reconstruction mechanism underlying the result. The genus-zero theorem does not cover arbitrary higher-genus quadratic extensions. The higher-degree constructions of Section 10 are sufficient conditions, not a classification of such pairs. No claim about the real or mixed Littlewood conjecture follows. The field-size witness bound is a worst-case bound and does not assert that the experimentally small depths are universal.
+
+\section*{Data and code availability}
+The accompanying research archive contains the LaTeX source, exact polynomial checker, finite-field certificate implementation, replay log, and the earlier research notes and code for provenance. The independent audit and the October research sources are also supplied. No external computational data is required for the proofs. The supplementary checks require Python and SymPy. A separate formalization checklist identifies the mathematical lemmas for independent proof-assistant verification; it does not constitute a completed Lean proof.
+
+\section*{Research methods and AI assistance}
+The research workflow used OpenAI ChatGPT and Anthropic Claude for mathematical exploration, development and checking of arguments, symbolic algebra, finite-field code, literature organization and preparation of the manuscript. The symbolic identities are supplied with reproducible exact-arithmetic scripts; the mathematical proofs are stated independently of those checks. The supplementary archive distinguishes historical drafts, independent computational audit material, and the consolidated proof. No proof-assistant verification is claimed.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+Generative AI tools (OpenAI ChatGPT and Anthropic Claude) were used in developing mathematical arguments, checking code and preparing this manuscript. The submitted version requires the author's verification and approval of the mathematical content and all declarations.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{ABLittlewood} B. Adamczewski, Y. Bugeaud, On the Littlewood conjecture in fields of power series, in: Probability and Number Theory---Kanazawa 2005, Adv. Stud. Pure Math. 49, Mathematical Society of Japan, 2007, pp. 1--20. \url{https://arxiv.org/abs/math/0511680}.
+\bibitem{ABBell} B. Adamczewski, J. P. Bell, On vanishing coefficients of algebraic power series over fields of positive characteristic, Invent. Math. 187 (2012), 343--393. \url{https://arxiv.org/abs/1205.4091}.
+\bibitem{Ayadi} K. Ayadi, A note on the Littlewood conjecture in positive characteristic, Quaest. Math. 43 (2020), 107--116.
+
+\bibitem{Christol} G. Christol, T. Kamae, M. Mend\`es France, G. Rauzy, Suites alg\'ebriques, automates et substitutions, Bull. Soc. Math. France 108 (1980), 401--419. \url{https://doi.org/10.24033/bsmf.1926}.
+\bibitem{DavenportLewis} H. Davenport, D. J. Lewis, An analogue of a problem of Littlewood, Michigan Math. J. 10 (1963), 157--160.
+\bibitem{deMathan} B. de Mathan, Simultaneous diophantine approximation for algebraic functions in positive characteristic, Monatsh. Math. 111 (1991), 187--193. \url{https://doi.org/10.1007/BF01294266}.
+\bibitem{dM79} B. de Mathan, Quelques remarques sur la conjecture de Littlewood (en approximations diophantiennes simultan\'ees), S\'eminaire de Th\'eorie des Nombres de Bordeaux 1978--1979, expos\'e 5, 14 pp.
+\bibitem{dM81} B. de Mathan, Quelques remarques sur la conjecture de Littlewood (en approximations diophantiennes simultan\'ees), S\'eminaire de Th\'eorie des Nombres de Bordeaux 1980--1981, expos\'e 1, 20 pp.
+\bibitem{MT} B. de Mathan, Y. Taussat, Approximations simultan\'ees de s\'eries formelles quadratiques, C. R. Acad. Sci. Paris S\'er. I 296 (1983), 757--760.
+\bibitem{Taussat} Y. Taussat, Approximations simultan\'ees de deux s\'eries formelles quadratiques, S\'eminaire de Th\'eorie des Nombres de Bordeaux 1982--1983, expos\'e 21. \url{https://eudml.org/doc/182159}.
+\bibitem{ANL} F. Adiceam, E. Nesharim, F. Lunnon, On the $t$-adic Littlewood conjecture, Duke Math. J. 170 (2021). \url{https://arxiv.org/abs/1806.04478}.
+\end{thebibliography}
+\end{document}

@@ -4,3 +4,4 @@ import Littlewood.FirstKind
 import Littlewood.LaurentAmplification
 import Littlewood.MatrixReciprocity
 import Littlewood.SearchBound
+import Littlewood.SemilinearProjective
