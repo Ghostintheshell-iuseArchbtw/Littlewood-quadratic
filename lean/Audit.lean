@@ -217,3 +217,14 @@ import Littlewood
 #print axioms Littlewood.exists_unique_inverse_square_root
 #print axioms Littlewood.inverse_square_root_frobenius
 #print axioms Littlewood.inverse_square_root_cartier_form
+#print axioms Littlewood.reversal_moves_zero
+#print axioms Littlewood.reversal_projectivity_involutive
+#print axioms Littlewood.digitUnit_val
+#print axioms Littlewood.digit_projectivity_reversal
+#print axioms Littlewood.weighted_int_reciprocity
+#print axioms Littlewood.initialColumn_eq_weighted
+#print axioms Littlewood.initial_column_reversal
+#print axioms Littlewood.initial_state_projective_reversal
+#print axioms Littlewood.reversal_step
+#print axioms Littlewood.first_section_trapped_point
+#print axioms Littlewood.initial_point_reversal

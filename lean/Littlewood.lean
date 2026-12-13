@@ -1,4 +1,5 @@
 import Littlewood.Differential
+import Littlewood.DigitReversal
 import Littlewood.Elimination
 import Littlewood.FirstKind
 import Littlewood.LaurentAmplification
