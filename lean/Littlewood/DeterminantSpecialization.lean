@@ -6,6 +6,7 @@ namespace Littlewood
 noncomputable section
 
 open Polynomial
+open scoped Matrix
 
 /-- Dickson polynomials over an arbitrary coefficient ring, so the
 parameter may itself be a polynomial before specialization. -/
