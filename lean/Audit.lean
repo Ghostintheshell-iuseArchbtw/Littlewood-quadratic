@@ -411,3 +411,8 @@ import Littlewood
 #print axioms Littlewood.radical_bootstrap_seed_suffices
 #print axioms Littlewood.radical_bootstrap_seed_necessary
 #print axioms Littlewood.radical_bootstrap_iff_seed
+
+#print axioms Littlewood.radical_square_degree_leading
+#print axioms Littlewood.common_numerator_fractional_degree
+#print axioms Littlewood.common_numerator_cutoff
+#print axioms Littlewood.common_numerator_pair_product
