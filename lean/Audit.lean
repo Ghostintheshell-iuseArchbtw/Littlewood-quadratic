@@ -258,3 +258,13 @@ import Littlewood
 #print axioms Littlewood.digit_run_failure_iff_prefix
 #print axioms Littlewood.exists_fin_digit_word
 #print axioms Littlewood.distinguished_quartic_bounded_escape
+#print axioms Littlewood.laurentDegree_of_leading_coeff
+#print axioms Littlewood.atInfinity_X
+#print axioms Littlewood.atInfinity_C
+#print axioms Littlewood.exists_normalized_quadratic_radical
+#print axioms Littlewood.normalized_quadratic_radical_unique
+#print axioms Littlewood.dickson_degree_leadingCoeff
+#print axioms Littlewood.dickson_fractional_degree
+#print axioms Littlewood.dickson_normalized_radical_fractional_degree
+#print axioms Littlewood.dickson_generating_identity
+#print axioms Littlewood.resolvent_monomial_moment

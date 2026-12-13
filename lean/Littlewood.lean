@@ -2,6 +2,8 @@ import Littlewood.BoundedEscape
 import Littlewood.CharacteristicThree
 import Littlewood.CoefficientRecurrence
 import Littlewood.Compatibility
+import Littlewood.DicksonDegree
+import Littlewood.DicksonGenerating
 import Littlewood.Differential
 import Littlewood.DigitReversal
 import Littlewood.Elimination
@@ -12,5 +14,6 @@ import Littlewood.LargeCharacteristic
 import Littlewood.LaurentAmplification
 import Littlewood.MatrixReciprocity
 import Littlewood.Overlap
+import Littlewood.QuadraticRadical
 import Littlewood.SearchBound
 import Littlewood.SemilinearProjective
