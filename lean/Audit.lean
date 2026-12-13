@@ -366,3 +366,11 @@ import Littlewood
 #print axioms Littlewood.universalDickson_zero
 #print axioms Littlewood.determinant_nonzero_at_transcendental
 #print axioms Littlewood.transcendental_specialized_matrix_kernel
+
+#print axioms Littlewood.shiftedDickson_map
+#print axioms Littlewood.shiftedDickson_zero_parameter
+#print axioms Littlewood.shiftedDickson_degree_leading
+#print axioms Littlewood.reciprocalOrder_constant_degree
+#print axioms Littlewood.shiftedDickson_reciprocalOrder
+#print axioms Littlewood.reciprocalOrder_ge_iff_coeff
+#print axioms Littlewood.reciprocalOrder_le_natDegree
