@@ -1,0 +1,28 @@
+{
+  "title": "The Littlewood property for genus-zero quadratic Laurent series in odd characteristic (manuscript and Lean 4 formalization)",
+  "creators": [
+    {
+      "name": "Burke III, Joesph Daniel",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Research preprint and Lean 4 formalization of the genus-zero constant-field dichotomy for the ordinary Littlewood property in odd characteristic. The algebraic proof uses distinguished quartic coefficient escape, semilinear Cartier transport, projective reconstruction, Dickson identities and exact Frobenius amplification, interpreted within General Fiber Calculus (GFC). The release includes exact reciprocal power savings, a certified finite-state search and parameter-field bounds, transcendental constant-field counterexamples, and higher-degree radical constructions. The pinned verified development has 459 audited public theorems and only standard Lean axioms. The genus-zero interface assumes the classical tame quadratic Riemann–Hurwitz formula explicitly; the generic search is executable with computable input tables, while the abstract field instantiation is noncomputable. Numerical replays are supplementary, not proof premises.</p>",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Littlewood conjecture",
+    "Laurent series",
+    "function fields",
+    "finite fields",
+    "odd characteristic",
+    "genus zero",
+    "Cartier operators",
+    "Frobenius amplification",
+    "General Fiber Calculus",
+    "Lean 4",
+    "formal verification"
+  ]
+}

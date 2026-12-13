@@ -1,0 +1,24 @@
+All reciprocal, recurrence, determinant, elimination and characteristic-3 identities verified exactly.
+F_3: 3 successful certificates, 3 direct series checks, max digits=2, max witness index=5
+F_5: 13 successful certificates, 12 direct series checks, max digits=3, max witness index=106
+F_7: 31 successful certificates, 31 direct series checks, max digits=3, max witness index=57
+F_9: 57 successful certificates, 57 direct series checks, max digits=4, max witness index=73
+F_11: 91 successful certificates, 87 direct series checks, max digits=2, max witness index=112
+F_13: 133 successful certificates, 111 direct series checks, max digits=2, max witness index=160
+F_25: 553 successful certificates, 482 direct series checks, max digits=4, max witness index=556
+F_27: 651 successful certificates, 561 direct series checks, max digits=6, max witness index=577
+F_49: 2257 successful certificates, 1481 direct series checks, max digits=4, max witness index=2206
+TOTAL: 3789 certificates, 2825 independent direct series checks; no failures.
+Dickson-coordinate determinant: 36 nonzero specializations; 5 generic-matrix specialization checks passed.
+Higher-degree exact residual and leading-term checks: 48 passed.
+Independent saved audit: 23 fields; 135279 coprime pairs (log total, not a rerun).
+F_3 {'direct': 3, 'pairs': 3, 'proper_subfield': 0, 'dup_dequeues': 4, 'max_checks': 9, 'max_digits': 2, 'immediate': 1}
+F_5 {'immediate': 5, 'direct': 12, 'pairs': 13, 'proper_subfield': 0, 'dup_dequeues': 38, 'max_checks': 25, 'max_digits': 3}
+F_7 {'direct': 31, 'pairs': 31, 'proper_subfield': 0, 'dup_dequeues': 117, 'max_checks': 49, 'max_digits': 3, 'immediate': 18}
+F_9 {'direct': 57, 'pairs': 57, 'proper_subfield': 3, 'dup_dequeues': 240, 'max_checks': 27, 'max_digits': 4, 'immediate': 7}
+F_11 {'direct': 87, 'pairs': 91, 'proper_subfield': 0, 'dup_dequeues': 522, 'max_checks': 121, 'max_digits': 2, 'immediate': 52}
+F_13 {'immediate': 74, 'direct': 111, 'pairs': 133, 'proper_subfield': 0, 'dup_dequeues': 963, 'max_checks': 169, 'max_digits': 2}
+F_25 {'immediate': 63, 'direct': 482, 'pairs': 553, 'proper_subfield': 13, 'dup_dequeues': 6516, 'max_checks': 125, 'max_digits': 4}
+F_27 {'direct': 561, 'pairs': 651, 'proper_subfield': 3, 'dup_dequeues': 7339, 'max_checks': 81, 'max_digits': 6, 'immediate': 25}
+F_49 {'direct': 1481, 'pairs': 2257, 'proper_subfield': 31, 'dup_dequeues': 52823, 'max_checks': 343, 'max_digits': 4, 'immediate': 212}
+TOTAL {'direct': 2825, 'pairs': 3789, 'proper_subfield': 50, 'dup_dequeues': 68562, 'max_checks': 343, 'max_digits': 6, 'immediate': 457}

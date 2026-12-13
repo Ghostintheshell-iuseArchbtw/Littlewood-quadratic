@@ -1,0 +1,13 @@
+**/.lake/
+**/__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/manuscript.log
+/manuscript.toc
+*.spl
