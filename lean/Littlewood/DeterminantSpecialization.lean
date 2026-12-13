@@ -23,8 +23,11 @@ theorem universalDickson_map {R S : Type*} [CommRing R] [CommRing S]
     rcases n with _ | (_ | n)
     · simp [universalDickson]
     · simp [universalDickson]
-    · simp only [universalDickson, Polynomial.map_add, Polynomial.map_mul,
-        map_ofNat, Polynomial.map_X, Polynomial.map_C, ih n (by omega),
+    · have htwo : (2 : R[X]).map f = (2 : S[X]) := by
+        change (C (2 : R)).map f = C (2 : S)
+        rw [Polynomial.map_C, map_ofNat]
+      simp only [universalDickson, Polynomial.map_add, Polynomial.map_mul,
+        htwo, Polynomial.map_X, Polynomial.map_C, ih n (by omega),
         ih (n + 1) (by omega)]
 
 theorem universalDickson_eq_dickson {F : Type*} [Field F] (A : F) (n : ℕ) :
