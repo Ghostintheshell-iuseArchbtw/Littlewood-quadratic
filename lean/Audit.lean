@@ -341,3 +341,8 @@ import Littlewood
 #print axioms Littlewood.littlewoodProduct_coefficientMap
 #print axioms Littlewood.normalized_radical_coefficientMap
 #print axioms Littlewood.finite_descent_normalized_fieldpair
+
+#print axioms Littlewood.algebraic_quadratic_fieldpair_power_saving
+#print axioms Littlewood.genus_zero_model_pair_power_saving
+#print axioms Littlewood.eventual_fieldpair_power_saving_implies_littlewood
+#print axioms Littlewood.genus_zero_model_pair_infimum_zero

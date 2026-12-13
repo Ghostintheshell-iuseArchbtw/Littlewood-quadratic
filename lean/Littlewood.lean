@@ -30,3 +30,4 @@ import Littlewood.ResolventSubstitution
 import Littlewood.SearchBound
 import Littlewood.SemilinearProjective
 import Littlewood.SquarefreeDenominator
+import Littlewood.GenusPositive
