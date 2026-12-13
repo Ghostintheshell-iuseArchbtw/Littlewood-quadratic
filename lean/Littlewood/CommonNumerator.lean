@@ -65,13 +65,13 @@ theorem common_numerator_fractional_degree {p : ℕ} [ExpChar F p]
       natDegree_mul (pow_ne_zero _ hW) (pow_ne_zero _ hD),
       natDegree_pow, natDegree_pow, natDegree_pow, hNd]
     push_cast
+    push_cast at hQi
     rw [hCd, hUd, hDd, hQi]
     ring
   have hpow : D.leadingCoeff ^ (k + 1) =
       γ.leadingCoeff ^ (p ^ m) * γ.leadingCoeff := by
     rw [hDl, ← pow_mul, ← pow_succ, hQ]
     congr 1
-    omega
   have hCl : C₀.leadingCoeff = W.leadingCoeff * U.leadingCoeff := by
     rw [hC, leadingCoeff_mul]
   have hPl : P.leadingCoeff = N.leadingCoeff * γ.leadingCoeff := by
@@ -160,13 +160,13 @@ theorem common_numerator_pair_product {p : ℕ} [ExpChar F p]
     have hh : laurentDegree (fractionalPart (atInfinity (C₀ ^ p ^ m) * α)) < 0 :=
       ea ▸ hn₁
     rw [h] at hh
-    simpa [laurentDegree] using hh
+    simp [laurentDegree] at hh
   have hfb : fractionalPart (atInfinity (C₀ ^ p ^ m) * β) ≠ 0 := by
     intro h
     have hh : laurentDegree (fractionalPart (atInfinity (C₀ ^ p ^ m) * β)) < 0 :=
       eb ▸ hn₂
     rw [h] at hh
-    simpa [laurentDegree] using hh
+    simp [laurentDegree] at hh
   rw [radical_product_exponent ρ (by positivity) α β _ (pow_ne_zero _ hCn) hfa hfb]
   congr 1
   unfold radicalScore
