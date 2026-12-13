@@ -234,3 +234,12 @@ import Littlewood
 #print axioms Littlewood.overlap_second_ne_zero
 #print axioms Littlewood.overlap_initial_coordinates
 #print axioms Littlewood.overlap_matrix
+#print axioms Littlewood.state_of_semilinear_preimage
+#print axioms Littlewood.overlap_reversal_matrix
+#print axioms Littlewood.upper_triangular_projective_fixed_points
+#print axioms Littlewood.quartic_trapped_excludes_slope_zero
+#print axioms Littlewood.semilinear_inverse_preserves
+#print axioms Littlewood.quartic_compatibility
+#print axioms Littlewood.char_three_columns
+#print axioms Littlewood.char_three_raw_matrices
+#print axioms Littlewood.char_three_quartic_contradiction

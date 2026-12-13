@@ -1,3 +1,5 @@
+import Littlewood.CharacteristicThree
+import Littlewood.Compatibility
 import Littlewood.Differential
 import Littlewood.DigitReversal
 import Littlewood.Elimination
