@@ -47,3 +47,4 @@ import Littlewood.HigherDegreeConvergence
 import Littlewood.ExecutableSearch
 import Littlewood.SearchCompleteness
 import Littlewood.QuarticSearch
+import Littlewood.EscapeIndex

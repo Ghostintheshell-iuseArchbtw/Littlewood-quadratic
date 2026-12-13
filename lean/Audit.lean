@@ -458,3 +458,11 @@ import Littlewood
 #print axioms Littlewood.escapeSearch_result_length
 #print axioms Littlewood.quarticSearchStarts_mem
 #print axioms Littlewood.distinguished_quartic_certified_search
+
+#print axioms Littlewood.escape_take_append_left
+#print axioms Littlewood.escapeSearchInitial_firstHit
+#print axioms Littlewood.escapeSearchAdvance_firstHit
+#print axioms Littlewood.escapeSearchRun_firstHit
+#print axioms Littlewood.escapeSearch_result_firstHit
+#print axioms Littlewood.escapeIndexSearch_starts
+#print axioms Littlewood.first_hit_section_coefficient
