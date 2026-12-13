@@ -63,7 +63,7 @@ theorem exists_general_normalized_radical (D : F[X]) (hD : D ≠ 0)
   have hTZ : T ^ 2 * Z = 1 := by
     dsimp only [T, Z]
     rw [HahnSeries.single_pow, HahnSeries.single_mul_single]
-    have e : (2 : ℕ) • (-(h : ℤ)) + 2 * (h : ℤ) = 0 := by simp; ring
+    have e : (2 : ℕ) • (-(h : ℤ)) + 2 * (h : ℤ) = 0 := by simp
     rw [e, mul_inv_cancel₀ (pow_ne_zero _ hc), HahnSeries.single_zero_one]
   have hγ : γ ^ 2 = atInfinity D := by
     dsimp only [γ]
