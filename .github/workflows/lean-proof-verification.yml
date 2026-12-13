@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: lean-proof-completion
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:

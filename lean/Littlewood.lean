@@ -32,3 +32,4 @@ import Littlewood.SemilinearProjective
 import Littlewood.SquarefreeDenominator
 import Littlewood.GenusPositive
 import Littlewood.FirstKindConverse
+import Littlewood.GenusQuadraticModel

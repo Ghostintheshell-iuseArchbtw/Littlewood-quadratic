@@ -355,3 +355,8 @@ import Littlewood
 #print axioms Littlewood.first_kind_return_map
 #print axioms Littlewood.reciprocal_lower_bound_of_no_witness
 #print axioms Littlewood.radical_lower_bound_of_no_witness
+
+#print axioms Littlewood.quadratic_relation_squarefree_model
+#print axioms Littlewood.quadratic_minpoly_relation
+#print axioms Littlewood.quadratic_minpoly_squarefree_model
+#print axioms Littlewood.genus_zero_quadratic_pair_power_saving
