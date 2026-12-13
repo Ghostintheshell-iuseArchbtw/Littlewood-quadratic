@@ -101,6 +101,7 @@ theorem quarticEscapeIndex_correct {p : ℕ} [Fact p.Prime] [CharP F p]
   have hmem (r : Fin p) (hr : 0 < r.val) : (r, first r) ∈ sections := by
     exact List.mem_map.mpr ⟨r, List.mem_filter.mpr ⟨by simp [digits], by simpa using hr⟩, rfl⟩
   have hd : T.natDegree + 2 ≤ 2 * p := by
+    have hp₂ := (Fact.out : p.Prime).two_le
     change (digitPolynomial p A B).natDegree + 2 ≤ 2 * p
     rw [digitPolynomial_natDegree p hp A B hA]
     omega
@@ -161,7 +162,7 @@ theorem quarticEscapeIndex_correct {p : ℕ} [Fact p.Prime] [CharP F p]
       have hz := first_hit_section_coefficient hd h₀ hfix (w a.1) u hrun hfirst
       have e := quartic_section_index_certificate hp A B hA h h₀ hD a.1 har u hlen hz
       exact ⟨digitValue p ((a.1 :: u).map Fin.val), c.checks,
-        by rw [hdef, he, hv, ha], hmain, e⟩
+        by simp only [hdef, he, hv, ha], hmain, e⟩
 
 end
 end Littlewood
