@@ -433,3 +433,11 @@ import Littlewood
 #print axioms Littlewood.shared_square_tuple_small_products
 #print axioms Littlewood.common_factor_exists_littlewood
 #print axioms Littlewood.common_numerator_littlewood
+
+#print axioms Littlewood.escapeSearchInitial_sound
+#print axioms Littlewood.escapeSearchAdvance_sound
+#print axioms Littlewood.escapeSearchRun_sound
+#print axioms Littlewood.escapeSearchAdvance_checks
+#print axioms Littlewood.escapeSearchRun_checks
+#print axioms Littlewood.escapeSearch_transition_bound
+#print axioms Littlewood.escapeSearch_result_sound
