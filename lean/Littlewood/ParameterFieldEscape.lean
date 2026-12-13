@@ -15,6 +15,9 @@ theorem quartic_map_parameters (f : K →+* F) (a b : K) :
   simp only [quartic, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul,
     Polynomial.map_pow, Polynomial.map_one, Polynomial.map_C, Polynomial.map_X,
     map_ofNat, map_mul]
+  rw [show (2 : K[X]) = (2 : ℕ) by rfl, Polynomial.map_natCast,
+    show (4 : K[X]) = (4 : ℕ) by rfl, Polynomial.map_natCast]
+  norm_num
 
 theorem resultant_map_parameters (f : K →+* F) (a b : K) :
     f (resultant a b) = resultant (f a) (f b) := by
@@ -33,8 +36,12 @@ theorem quartic_normalized_root_map (f : K →+* F) (a b : K) (h₂ : (2 : F) �
       coeff_zero_eq_constantCoeff_apply, hj₀, map_one]
   have hmap : (quartic (f a) (f b) : F⟦X⟧) * (PowerSeries.map f j) ^ 2 = 1 := by
     have e := congrArg (PowerSeries.map f) hj
-    rw [map_mul, map_pow, map_one, ← PowerSeries.polynomial_map_coe,
-      quartic_map_parameters] at e
+    have hm : PowerSeries.map f (quartic a b : K⟦X⟧) =
+        (quartic (f a) (f b) : F⟦X⟧) := by
+      ext n
+      simp only [PowerSeries.coeff_map, Polynomial.coeff_coe]
+      rw [← Polynomial.coeff_map, quartic_map_parameters]
+    rw [map_mul, map_pow, map_one, hm] at e
     exact e
   obtain ⟨z, _, huniq⟩ := quartic_normalized_series (f a) (f b) h₂
   exact (huniq _ ⟨hmap₀, hmap⟩).trans (huniq _ ⟨h₀, hh⟩).symm
