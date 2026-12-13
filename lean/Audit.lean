@@ -441,3 +441,13 @@ import Littlewood
 #print axioms Littlewood.escapeSearchRun_checks
 #print axioms Littlewood.escapeSearch_transition_bound
 #print axioms Littlewood.escapeSearch_result_sound
+
+#print axioms Littlewood.escapeSearchAdvance_stopped
+#print axioms Littlewood.escapeSearchAdvance_budget_lt
+#print axioms Littlewood.escapeSearchRun_stopped_of_budget_lt
+#print axioms Littlewood.escapeSearchAdvance_covered
+#print axioms Littlewood.escapeSearchInitial_closed
+#print axioms Littlewood.escapeSearchAdvance_closed
+#print axioms Littlewood.escapeSearchRun_closed
+#print axioms Littlewood.escapeSearch_empty_no_success
+#print axioms Littlewood.escapeSearch_complete

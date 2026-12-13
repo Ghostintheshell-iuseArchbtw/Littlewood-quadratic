@@ -45,3 +45,4 @@ import Littlewood.HigherDegreeFamilies
 import Littlewood.GeneralRadical
 import Littlewood.HigherDegreeConvergence
 import Littlewood.ExecutableSearch
+import Littlewood.SearchCompleteness
