@@ -242,3 +242,7 @@
 'Littlewood.initial_point_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.exists_invariant_digit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Littlewood.quartic_invariant_digit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.overlap_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.overlap_second_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.overlap_initial_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.overlap_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]

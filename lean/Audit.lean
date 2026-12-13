@@ -230,3 +230,7 @@ import Littlewood
 #print axioms Littlewood.initial_point_reversal
 #print axioms Littlewood.exists_invariant_digit_orbit
 #print axioms Littlewood.quartic_invariant_digit_orbit
+#print axioms Littlewood.overlap_coordinates
+#print axioms Littlewood.overlap_second_ne_zero
+#print axioms Littlewood.overlap_initial_coordinates
+#print axioms Littlewood.overlap_matrix

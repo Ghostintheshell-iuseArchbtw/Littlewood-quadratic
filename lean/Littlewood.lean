@@ -5,5 +5,6 @@ import Littlewood.FirstKind
 import Littlewood.InvariantOrbit
 import Littlewood.LaurentAmplification
 import Littlewood.MatrixReciprocity
+import Littlewood.Overlap
 import Littlewood.SearchBound
 import Littlewood.SemilinearProjective
