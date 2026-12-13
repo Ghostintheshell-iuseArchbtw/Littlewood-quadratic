@@ -1,10 +1,14 @@
+import Littlewood.BoundedEscape
 import Littlewood.CharacteristicThree
+import Littlewood.CoefficientRecurrence
 import Littlewood.Compatibility
 import Littlewood.Differential
 import Littlewood.DigitReversal
 import Littlewood.Elimination
+import Littlewood.Escape
 import Littlewood.FirstKind
 import Littlewood.InvariantOrbit
+import Littlewood.LargeCharacteristic
 import Littlewood.LaurentAmplification
 import Littlewood.MatrixReciprocity
 import Littlewood.Overlap
