@@ -80,7 +80,14 @@ theorem shiftedDickson_high_sum_zero (c A : F) (h₂ : (2 : F) ≠ 0)
       (fun hj' => (hj' (Finset.mem_univ j)).elim)
   rw [hsum, coeff_C_mul] at he
   obtain ⟨hd, hl⟩ := shiftedDickson_degree_leading c A h₂ (r + j.val)
-  rw [← hd, coeff_natDegree, hl] at he
+  have hc : (shiftedDickson c A (r + j.val)).coeff (r + j.val) = 2 ^ (r + j.val - 1) := by
+    calc
+      _ = (shiftedDickson c A (r + j.val)).coeff
+          (shiftedDickson c A (r + j.val)).natDegree :=
+        congrArg (fun k => (shiftedDickson c A (r + j.val)).coeff k) hd.symm
+      _ = (shiftedDickson c A (r + j.val)).leadingCoeff := coeff_natDegree
+      _ = _ := hl
+  rw [hc] at he
   exact (mul_ne_zero hvj (pow_ne_zero _ h₂)) he
 
 /-- The two finite expansions used to express a matrix dependence. -/
@@ -144,7 +151,8 @@ theorem highDicksonMatrix_kernel_relation (A B : F) (h₂ : (2 : F) ≠ 0)
         ((finSumFinEquiv i : Fin (b + a)) : ℕ) * v j) = 0 at he
       rw [hi] at he
       simp only [Fintype.sum_sum_type, highDicksonColumn] at he
-      simpa only [P, Q, highDicksonSum, coeff_add, finset_sum_coeff, coeff_C_mul, mul_comm] using he
+      simp only [P, Q, highDicksonSum, coeff_add, finset_sum_coeff, coeff_C_mul]
+      simpa only [mul_comm] using he
     · exact coeff_eq_zero_of_natDegree_lt (by omega)
 
 /-- The concrete square matrix is nonsingular at zero: the two polynomial
