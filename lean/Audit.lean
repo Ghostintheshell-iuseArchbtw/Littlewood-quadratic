@@ -466,3 +466,6 @@ import Littlewood
 #print axioms Littlewood.escapeSearch_result_firstHit
 #print axioms Littlewood.escapeIndexSearch_starts
 #print axioms Littlewood.first_hit_section_coefficient
+
+#print axioms Littlewood.quartic_section_index_certificate
+#print axioms Littlewood.quarticEscapeIndex_correct

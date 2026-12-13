@@ -146,7 +146,7 @@ theorem first_hit_section_coefficient {F : Type*} [Field F] {p : ℕ}
   obtain ⟨pre, tail, he, hz⟩ := (digit_run_failure_iff_prefix hd h₀ hfix u v).mp hrun
   have ht : tail = [] := by
     by_contra hn
-    have hpos : 0 < tail.length := List.length_pos.mpr hn
+    have hpos : 0 < tail.length := List.length_pos_iff.mpr hn
     have hlt : pre.length < u.length := by rw [he, List.length_append]; omega
     have hrun' := (digit_run_failure_iff_prefix hd h₀ hfix pre v).mpr
       ⟨pre, [], by simp, hz⟩
