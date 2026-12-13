@@ -360,3 +360,9 @@ import Littlewood
 #print axioms Littlewood.quadratic_minpoly_relation
 #print axioms Littlewood.quadratic_minpoly_squarefree_model
 #print axioms Littlewood.genus_zero_quadratic_pair_power_saving
+
+#print axioms Littlewood.universalDickson_map
+#print axioms Littlewood.universalDickson_eq_dickson
+#print axioms Littlewood.universalDickson_zero
+#print axioms Littlewood.determinant_nonzero_at_transcendental
+#print axioms Littlewood.transcendental_specialized_matrix_kernel
