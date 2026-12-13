@@ -127,13 +127,15 @@ theorem escapeIndexSearch_starts {S : Type*} (p : ℕ) (first : Fin p → Option
   induction rs with
   | nil => rfl
   | cons r rs ih =>
-    by_cases hr : 0 < r.val <;> simp [hr, ih]
+    by_cases hr : 0 < r.val
+    · cases hf : first r <;> simp [hr, hf, ih]
+    · simp [hr, ih]
 
 /-- A successful first hit gives the exact Cartier coefficient, not
 merely a coefficient indexed by an unspecified prefix. -/
 theorem first_hit_section_coefficient {F : Type*} [Field F] {p : ℕ}
     [Fact p.Prime] [CharP F p] [Finite F]
-    {T : F[X]} (hd : T.natDegree + 2 ≤ 2 * p)
+    {T : Polynomial F} (hd : T.natDegree + 2 ≤ 2 * p)
     {h : PowerSeries F} (h₀ : PowerSeries.constantCoeff h = 1)
     (hfix : h = (T : PowerSeries F) * h ^ p) (v : F × F) (u : List (Fin p))
     (hrun : runWord (finiteSlopeStep (frobeniusEquiv F p).symm p T) (state v).join u = none)
