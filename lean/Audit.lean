@@ -346,3 +346,12 @@ import Littlewood
 #print axioms Littlewood.genus_zero_model_pair_power_saving
 #print axioms Littlewood.eventual_fieldpair_power_saving_implies_littlewood
 #print axioms Littlewood.genus_zero_model_pair_infimum_zero
+
+#print axioms Littlewood.fractional_degree_le_neg_one
+#print axioms Littlewood.fractional_degree_le_original
+#print axioms Littlewood.radical_fractionalPart_ne_zero
+#print axioms Littlewood.radical_product_exponent
+#print axioms Littlewood.radical_return_order_bound
+#print axioms Littlewood.first_kind_return_map
+#print axioms Littlewood.reciprocal_lower_bound_of_no_witness
+#print axioms Littlewood.radical_lower_bound_of_no_witness
