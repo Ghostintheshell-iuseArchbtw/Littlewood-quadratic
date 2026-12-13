@@ -474,3 +474,9 @@ import Littlewood
 #print axioms Littlewood.reciprocal_witness_prime_power_identity
 #print axioms Littlewood.radical_witness_prime_power_identity
 #print axioms Littlewood.normalized_first_kind_witness_equivalence
+
+#print axioms Littlewood.quartic_map_parameters
+#print axioms Littlewood.resultant_map_parameters
+#print axioms Littlewood.quartic_normalized_root_map
+#print axioms Littlewood.quarticEscapeIndex_subfield
+#print axioms Littlewood.distinguished_quartic_parameter_field_bound
