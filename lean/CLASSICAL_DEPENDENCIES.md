@@ -1,0 +1,7 @@
+# Classical theorem dependency
+
+`Littlewood.TameQuadraticGenusFormula` is an explicit proposition in [GenusClassification.lean](Littlewood/GenusClassification.lean). A Lean proof that uses it receives a proof of that proposition as an argument. The build declares no new axiom for genus or for Riemann–Hurwitz.
+
+The mathematical function `geometricGenus D` is the genus of the smooth projective model of the function field of (Y^2=D(t)), computed over an algebraic closure. In the dependency, the ground field has characteristic different from two and (D) is separable of positive even degree. Over the algebraic closure, the degree-two projection to (mathbb P^1) is separable and tame. Every root of (D) has ramification index two. Infinity is unramified because the degree is even. These conditions give (2g-2=deg D-4). [The Stacks Project, §53.12, Lemmas 53.12.2 and 53.12.4](https://stacks.math.columbia.edu/tag/0C1B)
+
+The interface uses a function on polynomial models because the pinned library provides no geometric-genus API for these function fields. `tame_quadratic_genus_zero_iff_degree_two` proves the degree-two consequence conditional on the displayed formula. The square-class reduction, degree parity, and square leading coefficient of an embedded radicand are separate algebraic obligations. The semilinear escape argument, the Laurent witnesses, and the approximation estimates use ordinary Mathlib axioms alone.

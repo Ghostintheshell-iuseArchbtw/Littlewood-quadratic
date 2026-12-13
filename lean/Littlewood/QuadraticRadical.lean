@@ -28,20 +28,27 @@ theorem atInfinity_X : atInfinity (Polynomial.X : F[X]) = HahnSeries.single (-1 
 theorem atInfinity_C (a : F) : atInfinity (Polynomial.C a) = HahnSeries.C a := by
   simp [atInfinity]
 
-/-- The Laurent square root whose leading term is `t`. -/
-theorem exists_normalized_quadratic_radical (a A : F) (h₂ : (2 : F) ≠ 0) :
-    ∃ γ : F⸨X⸩, γ ^ 2 = atInfinity ((Polynomial.X - Polynomial.C a) ^ 2 + Polynomial.C A) ∧
+def quadraticUnitSeries (a A : F) : F⟦X⟧ :=
+  (1 - PowerSeries.C a * PowerSeries.X) ^ 2 + PowerSeries.C A * PowerSeries.X ^ 2
+
+@[simp] theorem constantCoeff_quadraticUnitSeries (a A : F) :
+    PowerSeries.constantCoeff (quadraticUnitSeries a A) = 1 := by
+  simp [quadraticUnitSeries]
+
+theorem quadratic_radical_of_series (a A : F) (g : F⟦X⟧) (hg : PowerSeries.constantCoeff g = 1)
+    (hgsq : g ^ 2 = quadraticUnitSeries a A) :
+    let γ := atInfinity (Polynomial.X : F[X]) * (g : F⸨X⸩)
+    γ ^ 2 = atInfinity ((Polynomial.X - Polynomial.C a) ^ 2 + Polynomial.C A) ∧
       γ.coeff (-1) = 1 ∧ ∀ i < -1, γ.coeff i = 0 := by
-  let f : F⟦X⟧ := (1 - PowerSeries.C a * PowerSeries.X) ^ 2 + PowerSeries.C A * PowerSeries.X ^ 2
-  have hf : PowerSeries.constantCoeff f = 1 := by simp [f]
-  obtain ⟨g, hg, hgsq⟩ := exists_normalized_series_square_root f h₂ hf
+  dsimp only
+  rw [atInfinity_X]
   let t : F⸨X⸩ := HahnSeries.single (-1 : ℤ) 1
   let z : F⸨X⸩ := HahnSeries.single (1 : ℤ) 1
   let γ := t * (g : F⸨X⸩)
   have htz : t * z = 1 := by simp [t, z, HahnSeries.single_mul_single]
   have hgcast : (g : F⸨X⸩) ^ 2 = (1 - HahnSeries.C a * z) ^ 2 + HahnSeries.C A * z ^ 2 := by
     have e := congrArg (HahnSeries.ofPowerSeries ℤ F) hgsq
-    simpa only [f, z, map_add, map_sub, map_one, map_pow, map_mul,
+    simpa only [quadraticUnitSeries, z, map_add, map_sub, map_one, map_pow, map_mul,
       HahnSeries.ofPowerSeries_C, HahnSeries.ofPowerSeries_X] using e
   have hsq : γ ^ 2 = (t - HahnSeries.C a) ^ 2 + HahnSeries.C A := by
     have he : t * (1 - HahnSeries.C a * z) = t - HahnSeries.C a := by
@@ -60,13 +67,21 @@ theorem exists_normalized_quadratic_radical (a A : F) (h₂ : (2 : F) ≠ 0) :
     calc
       _ = P.coeff (i + 1 + -1) := congrArg P.coeff (by omega)
       _ = _ := by dsimp only [P]; rw [HahnSeries.coeff_single_mul_add, one_mul]
-  refine ⟨γ, ?_, ?_, ?_⟩
+  change γ ^ 2 = _ ∧ γ.coeff (-1) = 1 ∧ _
+  refine ⟨?_, ?_, ?_⟩
   · simpa only [t, map_add, map_sub, map_pow, atInfinity_X, atInfinity_C] using hsq
   · rw [hshift]
     simpa only [show (-1 : ℤ) + 1 = 0 by decide, show (0 : ℤ) = ((0 : ℕ) : ℤ) by rfl,
       LaurentSeries.coeff_coe_powerSeries, PowerSeries.coeff_zero_eq_constantCoeff_apply] using hg
   · intro i hi
     rw [hshift, PowerSeries.coeff_coe, if_pos (by omega)]
+
+/-- The Laurent square root whose leading term is `t`. -/
+theorem exists_normalized_quadratic_radical (a A : F) (h₂ : (2 : F) ≠ 0) :
+    ∃ γ : F⸨X⸩, γ ^ 2 = atInfinity ((Polynomial.X - Polynomial.C a) ^ 2 + Polynomial.C A) ∧
+      γ.coeff (-1) = 1 ∧ ∀ i < -1, γ.coeff i = 0 := by
+  obtain ⟨g, hg, hgsq⟩ := exists_normalized_series_square_root _ h₂ (constantCoeff_quadraticUnitSeries a A)
+  exact ⟨_, quadratic_radical_of_series a A g hg hgsq⟩
 
 theorem normalized_quadratic_radical_unique (γ δ : F⸨X⸩) (h₂ : (2 : F) ≠ 0)
     (hγ : γ.coeff (-1) = 1) (hδ : δ.coeff (-1) = 1) (h : γ ^ 2 = δ ^ 2) : γ = δ := by
