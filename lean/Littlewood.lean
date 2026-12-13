@@ -8,6 +8,8 @@ import Littlewood.Differential
 import Littlewood.DigitReversal
 import Littlewood.Elimination
 import Littlewood.Escape
+import Littlewood.FieldPair
+import Littlewood.FieldPairDescent
 import Littlewood.FiniteDescent
 import Littlewood.FirstKind
 import Littlewood.GenusClassification
@@ -17,8 +19,12 @@ import Littlewood.LaurentAmplification
 import Littlewood.LaurentLeading
 import Littlewood.MatrixReciprocity
 import Littlewood.Overlap
+import Littlewood.QuadraticFieldPair
+import Littlewood.QuadraticFieldRepresentation
 import Littlewood.QuadraticRadical
+import Littlewood.ReciprocalAffine
 import Littlewood.ReciprocalSpecialCases
+import Littlewood.ReciprocalTheorem
 import Littlewood.ReciprocalWitness
 import Littlewood.ResolventSubstitution
 import Littlewood.SearchBound
