@@ -428,3 +428,8 @@ import Littlewood
 #print axioms Littlewood.laurent_nonnegative_exists_powerSeries
 #print axioms Littlewood.exists_general_normalized_radical
 #print axioms Littlewood.exists_shared_square_and_common_factor_radicals
+
+#print axioms Littlewood.large_odd_frobenius_power
+#print axioms Littlewood.shared_square_tuple_small_products
+#print axioms Littlewood.common_factor_exists_littlewood
+#print axioms Littlewood.common_numerator_littlewood

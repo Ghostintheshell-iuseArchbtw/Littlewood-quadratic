@@ -43,3 +43,4 @@ import Littlewood.BootstrapIteration
 import Littlewood.CommonNumerator
 import Littlewood.HigherDegreeFamilies
 import Littlewood.GeneralRadical
+import Littlewood.HigherDegreeConvergence

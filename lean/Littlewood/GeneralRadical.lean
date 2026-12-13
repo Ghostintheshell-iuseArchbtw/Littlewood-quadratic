@@ -34,7 +34,7 @@ theorem laurent_nonnegative_exists_powerSeries (x : F⸨X⸩)
 /-- Construct a Laurent square root of every nonzero even-degree
 polynomial with a specified nonzero square leading coefficient.
 The leading term is c*t^h, including h=0. -/
-theorem exists_general_normalized_radical (D : F[X]) (hD : D ≠ 0)
+theorem exists_general_normalized_radical (D : F[X]) (_hD : D ≠ 0)
     (h : ℕ) (c : F) (hc : c ≠ 0) (h₂ : (2 : F) ≠ 0)
     (hd : D.natDegree = 2 * h) (hl : D.leadingCoeff = c ^ 2) :
     ∃ γ : F⸨X⸩, γ ^ 2 = atInfinity D ∧
