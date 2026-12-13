@@ -41,3 +41,4 @@ import Littlewood.ConstantFieldDichotomy
 import Littlewood.HigherDegreeBootstrap
 import Littlewood.BootstrapIteration
 import Littlewood.CommonNumerator
+import Littlewood.HigherDegreeFamilies

@@ -416,3 +416,10 @@ import Littlewood
 #print axioms Littlewood.common_numerator_fractional_degree
 #print axioms Littlewood.common_numerator_cutoff
 #print axioms Littlewood.common_numerator_pair_product
+
+#print axioms Littlewood.shared_square_fractional_degree
+#print axioms Littlewood.radical_tuple_prod_zpow
+#print axioms Littlewood.shared_square_tuple_product
+#print axioms Littlewood.common_factor_fractional_degree
+#print axioms Littlewood.common_factor_cutoff
+#print axioms Littlewood.common_factor_pair_product
