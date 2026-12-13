@@ -451,3 +451,10 @@ import Littlewood
 #print axioms Littlewood.escapeSearchRun_closed
 #print axioms Littlewood.escapeSearch_empty_no_success
 #print axioms Littlewood.escapeSearch_complete
+
+#print axioms Littlewood.escapeSearchInitial_length
+#print axioms Littlewood.escapeSearchAdvance_length
+#print axioms Littlewood.escapeSearchRun_length
+#print axioms Littlewood.escapeSearch_result_length
+#print axioms Littlewood.quarticSearchStarts_mem
+#print axioms Littlewood.distinguished_quartic_certified_search
