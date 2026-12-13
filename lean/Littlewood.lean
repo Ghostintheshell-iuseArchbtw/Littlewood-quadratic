@@ -35,3 +35,4 @@ import Littlewood.FirstKindConverse
 import Littlewood.GenusQuadraticModel
 import Littlewood.DeterminantSpecialization
 import Littlewood.DicksonConstraints
+import Littlewood.DicksonMatrix

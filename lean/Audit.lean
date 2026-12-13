@@ -374,3 +374,11 @@ import Littlewood
 #print axioms Littlewood.shiftedDickson_reciprocalOrder
 #print axioms Littlewood.reciprocalOrder_ge_iff_coeff
 #print axioms Littlewood.reciprocalOrder_le_natDegree
+
+#print axioms Littlewood.highDicksonMatrix_map
+#print axioms Littlewood.shiftedDickson_high_sum_zero
+#print axioms Littlewood.highDicksonSum_degree_le
+#print axioms Littlewood.highDicksonSum_zero_parameter_dvd
+#print axioms Littlewood.highDicksonMatrix_kernel_relation
+#print axioms Littlewood.highDicksonMatrix_zero_det_ne_zero
+#print axioms Littlewood.highDicksonMatrix_transcendental_det_ne_zero
