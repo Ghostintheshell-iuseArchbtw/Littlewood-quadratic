@@ -49,3 +49,4 @@ import Littlewood.SearchCompleteness
 import Littlewood.QuarticSearch
 import Littlewood.EscapeIndex
 import Littlewood.EscapeIndexCorrect
+import Littlewood.WitnessEquivalence

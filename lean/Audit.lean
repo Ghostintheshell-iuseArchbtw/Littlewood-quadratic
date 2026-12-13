@@ -469,3 +469,8 @@ import Littlewood
 
 #print axioms Littlewood.quartic_section_index_certificate
 #print axioms Littlewood.quarticEscapeIndex_correct
+
+#print axioms Littlewood.reciprocalOrder_nonnegative
+#print axioms Littlewood.reciprocal_witness_prime_power_identity
+#print axioms Littlewood.radical_witness_prime_power_identity
+#print axioms Littlewood.normalized_first_kind_witness_equivalence
