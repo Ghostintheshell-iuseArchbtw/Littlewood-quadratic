@@ -68,10 +68,10 @@ theorem radical_witness_prime_power_identity {p : ℕ} [ExpChar F p]
     le_mul_of_one_le_right (by positivity) hκ₂
   have ea := scaled_multiplier_from_fractional m hp M D₁ 1 α hd₁ ha hα one_ne_zero
     (reciprocal_fractionalPart_ne_zero D₁ M hs₁ (by omega) hM α hα ha)
-    (by rw [natDegree_one]; push_cast; omega)
+    (by simpa only [natDegree_one, Nat.cast_zero, zero_add] using lt_of_lt_of_le hq hmul₁)
   have eb := scaled_multiplier_from_fractional m hp M D₂ 1 β hd₂ hb hβ one_ne_zero
     (reciprocal_fractionalPart_ne_zero D₂ M hs₂ (by omega) hM β hβ hb)
-    (by rw [natDegree_one]; push_cast; omega)
+    (by simpa only [natDegree_one, Nat.cast_zero, zero_add] using lt_of_lt_of_le hq hmul₂)
   simp only [one_mul, natDegree_one, Nat.cast_zero, zero_add] at ea eb
   rw [radical_product_exponent ρ (by positivity) α β _ (pow_ne_zero _ hM)
     (radical_fractionalPart_ne_zero D₁ _ hs₁ (by omega) (pow_ne_zero _ hM) α hα ha)
