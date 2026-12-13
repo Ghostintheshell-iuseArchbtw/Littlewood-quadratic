@@ -1,4 +1,24 @@
+# Verified source commit: fa2f953ca57920540154ae5f879e892b93375ae2
+# GitHub Actions run: 49120437211; job: 151100276028
+# Extracted from successful CI output, not a fresh local execution.
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
-✔ [7397/7398] Built Littlewood (4.6s)
-Build completed successfully (7398 jobs).
+✔ [7401/7419] Built Littlewood.ExecutableSearch (28s)
+✔ [7402/7419] Built Littlewood.DicksonConstraints (29s)
+✔ [7403/7419] Built Littlewood.SearchCompleteness (6.4s)
+✔ [7404/7419] Built Littlewood.DicksonMatrix (7.6s)
+✔ [7405/7419] Built Littlewood.QuarticSearch (8.5s)
+✔ [7406/7419] Built Littlewood.TranscendentalWitness (8.9s)
+✔ [7407/7419] Built Littlewood.EscapeIndex (6.3s)
+✔ [7408/7419] Built Littlewood.ConstantFieldDichotomy (8.2s)
+✔ [7409/7419] Built Littlewood.EscapeIndexCorrect (7.5s)
+✔ [7410/7419] Built Littlewood.HigherDegreeBootstrap (7.5s)
+✔ [7411/7419] Built Littlewood.BootstrapIteration (4.5s)
+✔ [7412/7419] Built Littlewood.CommonNumerator (5.2s)
+✔ [7413/7419] Built Littlewood.HigherDegreeFamilies (5.5s)
+✔ [7414/7419] Built Littlewood.GeneralRadical (4.3s)
+✔ [7415/7419] Built Littlewood.HigherDegreeConvergence (5.2s)
+✔ [7416/7419] Built Littlewood.WitnessEquivalence (4.7s)
+✔ [7417/7419] Built Littlewood.ParameterFieldEscape (4.6s)
+✔ [7418/7419] Built Littlewood (3.3s)
+Build completed successfully (7419 jobs).
