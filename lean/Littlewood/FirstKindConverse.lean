@@ -106,7 +106,7 @@ theorem radical_return_order_bound {p : ℕ} [ExpChar F p] (m k : ℕ)
   change -((p ^ m : ℕ) : ℤ) * laurentDegree E - (p ^ m : ℕ) - 2 ≤ reciprocalOrder γ M
   unfold reciprocalOrder
   rw [he, fractionalPart_add_atInfinity]
-  omega
+  nlinarith only [hb]
 
 /-- A sufficiently small radical product forces a positive first-kind
 certificate, with the manuscript's explicit return-map denominator. -/

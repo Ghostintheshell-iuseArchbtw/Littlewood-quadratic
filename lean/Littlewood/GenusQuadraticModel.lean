@@ -33,7 +33,8 @@ theorem quadratic_relation_squarefree_model [PerfectField F]
   let v : F⸨X⸩ := 2 * θ + ratFuncAtInfinity b
   have hθv : θ = (v - ratFuncAtInfinity b) / 2 := by
     dsimp only [v]
-    field_simp [h₂L] <;> ring
+    field_simp [h₂L]
+    ring
   have hv : ¬ IsLaurentRational v := by
     intro h
     obtain ⟨r, hr⟩ := (laurentRational_iff_ratFuncAtInfinity v).mp h
@@ -73,7 +74,7 @@ theorem quadratic_relation_squarefree_model [PerfectField F]
     exact L.div_mem (L.sub_mem hvL (hrat L b)) (htwo L)
   have hγv : γ = v * atInfinity Q / atInfinity S := by
     rw [hvγ]
-    field_simp [atInfinity_ne_zero hS, atInfinity_ne_zero hQ] <;> ring
+    field_simp [atInfinity_ne_zero hS, atInfinity_ne_zero hQ]
   have hγK : γ ∈ K := by
     rw [hγv]
     exact K.div_mem (K.mul_mem hvK (hpoly K Q)) (hpoly K S)
