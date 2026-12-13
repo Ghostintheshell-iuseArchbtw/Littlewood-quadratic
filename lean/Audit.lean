@@ -382,3 +382,10 @@ import Littlewood
 #print axioms Littlewood.highDicksonMatrix_kernel_relation
 #print axioms Littlewood.highDicksonMatrix_zero_det_ne_zero
 #print axioms Littlewood.highDicksonMatrix_transcendental_det_ne_zero
+
+#print axioms Littlewood.atInfinity_constant_mul_coeff
+#print axioms Littlewood.reciprocal_coeff_sub_scaled
+#print axioms Littlewood.highDickson_expansion_of_vanishing
+#print axioms Littlewood.highDicksonMatrix_det_zero_of_common
+#print axioms Littlewood.positive_witness_singular_matrix
+#print axioms Littlewood.transcendental_no_positive_witness

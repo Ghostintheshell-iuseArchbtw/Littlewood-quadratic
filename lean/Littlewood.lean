@@ -36,3 +36,4 @@ import Littlewood.GenusQuadraticModel
 import Littlewood.DeterminantSpecialization
 import Littlewood.DicksonConstraints
 import Littlewood.DicksonMatrix
+import Littlewood.TranscendentalWitness
