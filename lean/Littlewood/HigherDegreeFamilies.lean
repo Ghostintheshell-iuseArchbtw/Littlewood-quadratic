@@ -38,12 +38,12 @@ theorem shared_square_fractional_degree {p : ℕ} [ExpChar F p]
       ((S.natDegree : ℤ) - 2 * S.natDegree +
         ((S ^ 2 + H) * (1 : F[X]) ^ 2 - S ^ 2).natDegree) < 0 := by
     rw [hγd, hres]
-    convert hneg using 1 <;> ring
+    convert hneg using 1; ring
   have e := common_numerator_fractional_degree m k hQ (S ^ 2 + H) S 1 S 1
     hD hS one_ne_zero one_ne_zero (by simp) h₂ γ hγ
     (by simp [hγd]) (by simp [hγl]) (by rw [hres]; exact hH) hneg'
   rw [hγd, hres] at e
-  convert e using 1 <;> ring
+  convert e using 1; ring
 
 /-- Product of powers over a finite index set, with integer exponents. -/
 theorem radical_tuple_prod_zpow {ι : Type*} (s : Finset ι)

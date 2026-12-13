@@ -423,3 +423,8 @@ import Littlewood
 #print axioms Littlewood.common_factor_fractional_degree
 #print axioms Littlewood.common_factor_cutoff
 #print axioms Littlewood.common_factor_pair_product
+
+#print axioms Littlewood.atInfinity_top_coeff
+#print axioms Littlewood.laurent_nonnegative_exists_powerSeries
+#print axioms Littlewood.exists_general_normalized_radical
+#print axioms Littlewood.exists_shared_square_and_common_factor_radicals
