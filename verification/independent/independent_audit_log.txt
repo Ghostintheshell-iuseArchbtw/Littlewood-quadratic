@@ -1,0 +1,122 @@
+== checks.py (Theorem 1.2, BFS certificates, Lemma 2.4, Sections 3-5 obstruction) ==
+F_3: coprime pairs=3 (R=0 pairs=1, of which with a zero in g[2..2000]=1); all-digits-invertible=1, some-singular=2, T_(p-1)=0 cases=1; obstruction excluded in 1/1; BFS certs ok=3 (max n=5); p3 F2-step used=0; min zero index: max=5 at (1, 1, 5), median=4; 0.0s
+F_5: coprime pairs=13 (R=0 pairs=3, of which with a zero in g[2..2000]=2); all-digits-invertible=6, some-singular=7, T_(p-1)=0 cases=4; obstruction excluded in 6/6; BFS certs ok=13 (max n=106); p3 F2-step used=0; min zero index: max=27 at (4, 4, 27), median=6; 0.0s
+F_7: coprime pairs=31 (R=0 pairs=5, of which with a zero in g[2..2000]=4); all-digits-invertible=12, some-singular=19, T_(p-1)=0 cases=9; obstruction excluded in 12/12; BFS certs ok=31 (max n=57); p3 F2-step used=0; min zero index: max=57 at (2, 3, 57), median=6; 0.0s
+F_9: coprime pairs=57 (R=0 pairs=7, of which with a zero in g[2..2000]=1); all-digits-invertible=43, some-singular=14, T_(p-1)=0 cases=7; obstruction excluded in 43/43; BFS certs ok=57 (max n=73); p3 F2-step used=36; min zero index: max=44 at (4, 4, 44), median=11; 0.0s
+F_11: coprime pairs=91 (R=0 pairs=9, of which with a zero in g[2..2000]=7); all-digits-invertible=31, some-singular=60, T_(p-1)=0 cases=27; obstruction excluded in 31/31; BFS certs ok=91 (max n=112); p3 F2-step used=0; min zero index: max=57 at (10, 4, 57), median=9; 0.1s
+F_13: coprime pairs=133 (R=0 pairs=11, of which with a zero in g[2..2000]=5); all-digits-invertible=72, some-singular=61, T_(p-1)=0 cases=12; obstruction excluded in 72/72; BFS certs ok=133 (max n=160); p3 F2-step used=0; min zero index: max=85 at (1, 9, 85), median=12; 0.1s
+F_17: coprime pairs=241 (R=0 pairs=15, of which with a zero in g[2..2000]=10); all-digits-invertible=108, some-singular=133, T_(p-1)=0 cases=32; obstruction excluded in 108/108; BFS certs ok=241 (max n=276); p3 F2-step used=0; min zero index: max=109 at (11, 16, 109), median=13; 0.1s
+F_19: coprime pairs=307 (R=0 pairs=17, of which with a zero in g[2..2000]=11); all-digits-invertible=146, some-singular=161, T_(p-1)=0 cases=51; obstruction excluded in 146/146; BFS certs ok=307 (max n=343); p3 F2-step used=0; min zero index: max=101 at (4, 12, 101), median=16; 0.1s
+F_23: coprime pairs=463 (R=0 pairs=21, of which with a zero in g[2..2000]=21); all-digits-invertible=189, some-singular=274, T_(p-1)=0 cases=123; obstruction excluded in 189/189; BFS certs ok=463 (max n=508); p3 F2-step used=0; min zero index: max=153 at (1, 21, 153), median=17; 0.2s
+F_25: coprime pairs=553 (R=0 pairs=23, of which with a zero in g[2..2000]=4); all-digits-invertible=490, some-singular=63, T_(p-1)=0 cases=22; obstruction excluded in 490/490; BFS certs ok=553 (max n=556); p3 F2-step used=0; min zero index: max=193 at (8, 16, 193), median=22; 0.1s
+F_27: coprime pairs=651 (R=0 pairs=25, of which with a zero in g[2..2000]=1); all-digits-invertible=601, some-singular=50, T_(p-1)=0 cases=25; obstruction excluded in 601/601; BFS certs ok=651 (max n=577); p3 F2-step used=576; min zero index: max=499 at (1, 21, 499), median=29; 0.1s
+F_29: coprime pairs=757 (R=0 pairs=27, of which with a zero in g[2..2000]=21); all-digits-invertible=380, some-singular=377, T_(p-1)=0 cases=84; obstruction excluded in 380/380; BFS certs ok=757 (max n=815); p3 F2-step used=0; min zero index: max=238 at (18, 13, 238), median=22; 0.4s
+F_31: coprime pairs=871 (R=0 pairs=29, of which with a zero in g[2..2000]=22); all-digits-invertible=379, some-singular=492, T_(p-1)=0 cases=171; obstruction excluded in 379/379; BFS certs ok=871 (max n=938); p3 F2-step used=0; min zero index: max=226 at (2, 16, 226), median=23; 0.5s
+F_37: coprime pairs=1261 (R=0 pairs=35, of which with a zero in g[2..2000]=19); all-digits-invertible=761, some-singular=500, T_(p-1)=0 cases=36; obstruction excluded in 761/761; BFS certs ok=1261 (max n=1336); p3 F2-step used=0; min zero index: max=277 at (11, 11, 277), median=26; 0.9s
+F_41: coprime pairs=1561 (R=0 pairs=39, of which with a zero in g[2..2000]=20); all-digits-invertible=771, some-singular=790, T_(p-1)=0 cases=160; obstruction excluded in 771/771; BFS certs ok=1561 (max n=1643); p3 F2-step used=0; min zero index: max=431 at (1, 40, 431), median=29; 1.3s
+F_43: coprime pairs=1723 (R=0 pairs=41, of which with a zero in g[2..2000]=28); all-digits-invertible=938, some-singular=785, T_(p-1)=0 cases=123; obstruction excluded in 938/938; BFS certs ok=1723 (max n=1809); p3 F2-step used=0; min zero index: max=958 at (26, 3, 958), median=30; 1.6s
+F_47: coprime pairs=2071 (R=0 pairs=45, of which with a zero in g[2..2000]=35); all-digits-invertible=823, some-singular=1248, T_(p-1)=0 cases=445; obstruction excluded in 823/823; BFS certs ok=2071 (max n=2167); p3 F2-step used=0; min zero index: max=367 at (4, 36, 367), median=34; 2.1s
+F_49: coprime pairs=2257 (R=0 pairs=47, of which with a zero in g[2..2000]=8); all-digits-invertible=1992, some-singular=265, T_(p-1)=0 cases=93; obstruction excluded in 1992/1992; BFS certs ok=2257 (max n=2206); p3 F2-step used=0; min zero index: max=459 at (12, 45, 459), median=38; 0.4s
+F_81: coprime pairs=6321 (R=0 pairs=79, of which with a zero in g[2..2000]=1); all-digits-invertible=6163, some-singular=158, T_(p-1)=0 cases=79; obstruction excluded in 6163/6163; BFS certs ok=6321 (max n=3281); p3 F2-step used=6084; min zero index: max=3281 at (3, 8, 3281), median=82; 1.3s
+F_121: coprime pairs=14281 (R=0 pairs=119, of which with a zero in g[2..2000]=11); all-digits-invertible=13129, some-singular=1152, T_(p-1)=0 cases=355; obstruction excluded in 13129/13129; BFS certs ok=14281 (max n=1324); p3 F2-step used=0; min zero index: max=1185 at (7, 49, 1185), median=92; 3.9s
+F_125: coprime pairs=15253 (R=0 pairs=123, of which with a zero in g[2..2000]=2); all-digits-invertible=14886, some-singular=367, T_(p-1)=0 cases=124; obstruction excluded in 14886/14886; BFS certs ok=15253 (max n=3111); p3 F2-step used=0; min zero index: max=1793 at (35, 72, 1793), median=113; 3.7s
+F_169: coprime pairs=28057 (R=0 pairs=167, of which with a zero in g[2..2000]=27); all-digits-invertible=26254, some-singular=1803, T_(p-1)=0 cases=498; obstruction excluded in 26254/26254; BFS certs ok=28057 (max n=2189); p3 F2-step used=0; min zero index: max=1969 at (32, 129, 1969), median=128; 9.3s
+F_243: coprime pairs=58323 (R=0 pairs=241, of which with a zero in g[2..2000]=1); all-digits-invertible=57841, some-singular=482, T_(p-1)=0 cases=241; obstruction excluded in 57841/57841; BFS certs ok=58323 (max n=29525); p3 F2-step used=57600; min zero index: max=29525 at (4, 7, 29525), median=259; 21.3s
+
+real	0m46.857s
+user	0m46.772s
+sys	0m0.024s
+
+== sym.py (identities) ==
+p=3: (8) reciprocity, (9) conjugation verified over F_p[A,B]
+p=5: (8) reciprocity, (9) conjugation, T_1..T_3, V_2, V_3 recurrences verified over F_p[A,B]
+p=7: (8) reciprocity, (9) conjugation, T_1..T_3, V_2, V_3 recurrences verified over F_p[A,B]
+p=11: (8) reciprocity, (9) conjugation, T_1..T_3, V_2, V_3 recurrences verified over F_p[A,B]
+p=13: (8) reciprocity, (9) conjugation, T_1..T_3, V_2, V_3 recurrences verified over F_p[A,B]
+(17),(18),(19) and the two case reductions verified over Z[A,B,s]
+(20),(21), the derivation of (20) from s^2(d+2s)=A^2, and the char-3 digit matrices verified mod 3
+
+== laurent.py (Section 7, direct Laurent expansions) ==
+F_3: generating-function identity + kappa_alpha(P_n)=n checked on 4 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 3 coprime pairs (max Lambda seen 2)
+F_5: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 13 coprime pairs (max Lambda seen 1)
+F_7: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 31 coprime pairs (max Lambda seen 2)
+F_9: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 57 coprime pairs (max Lambda seen 2)
+F_11: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 91 coprime pairs (max Lambda seen 2)
+F_13: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 133 coprime pairs (max Lambda seen 2)
+F_25: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 553 coprime pairs (max Lambda seen 2)
+F_27: generating-function identity + kappa_alpha(P_n)=n checked on 12 pairs (n<60); direct Lambda(P_n)>=1 confirmed for 648 coprime pairs (max Lambda seen 2)
+Frobenius: F_3 A=1 B=1 n=5: Lambda(M)=1, Lambda(M^3)=3
+Frobenius: F_3 A=1 B=1 n=5: Lambda(M)=1, Lambda(M^9)=9
+Frobenius: F_3 A=2 B=1 n=2: Lambda(M)=1, Lambda(M^3)=3
+Frobenius: F_3 A=2 B=1 n=2: Lambda(M)=1, Lambda(M^9)=9
+Frobenius: F_5 A=1 B=2 n=3: Lambda(M)=1, Lambda(M^5)=5
+Frobenius: F_5 A=2 B=2 n=12: Lambda(M)=1, Lambda(M^5)=5
+Frobenius: F_7 A=1 B=1 n=16: Lambda(M)=2, Lambda(M^7)=14
+Frobenius: F_7 A=1 B=2 n=11: Lambda(M)=1, Lambda(M^7)=7
+Frobenius: F_7 A=2 B=2 n=5: Lambda(M)=1, Lambda(M^7)=7
+Frobenius: F_9 A=1 B=1 n=5: Lambda(M)=1, Lambda(M^9)=9
+Frobenius: F_9 A=1 B=2 n=4: Lambda(M)=2, Lambda(M^9)=18
+F_3: common-root and equal-centre witnesses verified directly in original coordinates: 18 cases
+F_5: common-root and equal-centre witnesses verified directly in original coordinates: 140 cases
+F_7: common-root and equal-centre witnesses verified directly in original coordinates: 462 cases
+F_9: common-root and equal-centre witnesses verified directly in original coordinates: 1080 cases
+F_11: common-root and equal-centre witnesses verified directly in original coordinates: 2090 cases
+F_13: common-root and equal-centre witnesses verified directly in original coordinates: 3588 cases
+F_5: affine normalisation with arbitrary distinct centres verified on 25 random cases
+F_7: affine normalisation with arbitrary distinct centres verified on 33 random cases
+F_9: affine normalisation with arbitrary distinct centres verified on 30 random cases
+
+== extra.py (Section 8.1 example; sqrt(Delta) zeros) ==
+8.1: Delta coeffs [1, 2, 1, 1, 1] R = 2
+8.1: [x^4](1+x^2)h = 0 ; first zero index of g: 4
+8.1: s=3: zeros of (1+sx)h up to 200000: 0
+8.1: s=4: zeros of (1+sx)h up to 200000: 0
+8.1: s=5: zeros of (1+sx)h up to 200000: 0
+8.1: s=6: zeros of (1+sx)h up to 200000: 0
+8.1: s=7: zeros of (1+sx)h up to 200000: 0
+8.1: s=8: zeros of (1+sx)h up to 200000: 0
+
+F_3: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 7
+F_5: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 19
+F_7: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 32
+F_9: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 48
+F_11: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 59
+F_13: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 66
+F_17: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 108
+F_19: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 121
+F_23: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 165
+F_25: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 164
+F_27: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 184
+F_49: sqrt(Delta) has a zero coefficient at index>=3 (below 3000) for all coprime pairs except 0; max first zero 420
+
+== nonrecip.py / corollary.py ==
+F_3, Q=9: |M^Q| ||M^Q sqrtD1|| ||M^Q sqrtD2|| = q^(2-Q*Lambda) confirmed on 3 pairs
+F_5, Q=5: |M^Q| ||M^Q sqrtD1|| ||M^Q sqrtD2|| = q^(2-Q*Lambda) confirmed on 13 pairs
+F_7, Q=7: |M^Q| ||M^Q sqrtD1|| ||M^Q sqrtD2|| = q^(2-Q*Lambda) confirmed on 30 pairs
+F_9, Q=9: |M^Q| ||M^Q sqrtD1|| ||M^Q sqrtD2|| = q^(2-Q*Lambda) confirmed on 51 pairs
+F_11, Q=11: |M^Q| ||M^Q sqrtD1|| ||M^Q sqrtD2|| = q^(2-Q*Lambda) confirmed on 89 pairs
+F_5, Q=5: ||M^Q R sqrtD|| exponent = deg R + 1 - Q*kappa confirmed in 24 random (R1,R2) cases
+F_5, Q=25: ||M^Q R sqrtD|| exponent = deg R + 1 - Q*kappa confirmed in 30 random (R1,R2) cases
+F_7, Q=7: ||M^Q R sqrtD|| exponent = deg R + 1 - Q*kappa confirmed in 30 random (R1,R2) cases
+F_9, Q=9: ||M^Q R sqrtD|| exponent = deg R + 1 - Q*kappa confirmed in 18 random (R1,R2) cases
+
+== supplied scripts rerun ==
+All reciprocal, recurrence, determinant, elimination and characteristic-3 identities verified exactly.
+
+real	0m0.419s
+user	0m0.316s
+sys	0m0.071s
+F_3: 3 successful certificates, 3 direct series checks, max digits=2, max witness index=5
+F_5: 13 successful certificates, 12 direct series checks, max digits=3, max witness index=106
+F_7: 31 successful certificates, 31 direct series checks, max digits=3, max witness index=57
+F_9: 57 successful certificates, 57 direct series checks, max digits=4, max witness index=73
+F_11: 91 successful certificates, 87 direct series checks, max digits=2, max witness index=112
+F_13: 133 successful certificates, 111 direct series checks, max digits=2, max witness index=160
+F_25: 553 successful certificates, 482 direct series checks, max digits=4, max witness index=556
+F_27: 651 successful certificates, 561 direct series checks, max digits=6, max witness index=577
+F_49: 2257 successful certificates, 1481 direct series checks, max digits=4, max witness index=2206
+TOTAL: 3789 certificates, 2825 independent direct series checks; no failures.
+
+real	0m0.519s
+user	0m0.470s
+sys	0m0.049s
