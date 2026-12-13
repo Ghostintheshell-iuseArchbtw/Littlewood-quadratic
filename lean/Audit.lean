@@ -404,3 +404,10 @@ import Littlewood
 #print axioms Littlewood.general_radical_fractional_degree_of_residual
 #print axioms Littlewood.radical_bootstrap_error_step
 #print axioms Littlewood.radical_bootstrap_score_step
+
+#print axioms Littlewood.radicalBootstrapDenominator_ne_zero
+#print axioms Littlewood.radicalBootstrapDenominator_degree
+#print axioms Littlewood.radicalBootstrapDenominator_score
+#print axioms Littlewood.radical_bootstrap_seed_suffices
+#print axioms Littlewood.radical_bootstrap_seed_necessary
+#print axioms Littlewood.radical_bootstrap_iff_seed
